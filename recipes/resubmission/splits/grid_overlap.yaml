@@ -1,0 +1,5 @@
+# GRID overlapped-speaker, disjoint-sentence protocol.
+data_params:
+  split_factor: sentence
+  split_setting: null
+  split_ratios: [80, 20]

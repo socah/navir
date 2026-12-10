@@ -1,0 +1,4 @@
+# FNB58 USB PC interface. Install before 73-seat-late.rules and reconnect.
+# uaccess grants the local desktop user access. plugdev also permits SSH-only
+# acquisition (e.g. rigel); the SSH user must belong to that group. Not world-writable.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2e3c", ATTRS{idProduct}=="5558", GROUP="plugdev", MODE="0660", TAG+="uaccess"

@@ -1,0 +1,4 @@
+# Isolated pooling ablation: same mobile trunk, embedding, head, and schedule.
+model:
+  audio_backbone: mobile
+  audio_pooling: frequency_preserving

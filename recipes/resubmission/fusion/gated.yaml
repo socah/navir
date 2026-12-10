@@ -1,0 +1,3 @@
+experiment_name: resubmission/grid_unseen_shufflenetv2_05_dstcn_gated
+model:
+  fusion: gated

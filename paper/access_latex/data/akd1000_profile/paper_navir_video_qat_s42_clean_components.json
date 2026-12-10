@@ -1,0 +1,58 @@
+{
+ "bundle": "paper_navir_video_qat_s42_clean_components__real_units_v1__20261102T164301Z_645dd4fa",
+ "akida_version": "2.18.2",
+ "neural_processors": 78,
+ "head_on_chip": true,
+ "per_window": {
+  "pipeline_ms": 59.642,
+  "components": {
+   "image": {
+    "in_pipeline_ms": 41.481,
+    "repeat_ms": 21.528,
+    "sequences": 1,
+    "program_bytes": [
+     365032
+    ]
+   },
+   "video": {
+    "in_pipeline_ms": 9.846,
+    "repeat_ms": 0.963,
+    "sequences": 1,
+    "program_bytes": [
+     74352
+    ]
+   },
+   "head": {
+    "in_pipeline_ms": 8.256,
+    "repeat_ms": 0.626,
+    "sequences": 1,
+    "program_bytes": [
+     38696
+    ]
+   }
+  }
+ },
+ "batching": {
+  "recordings": 12,
+  "windows": 95,
+  "identical_recordings": 12,
+  "max_abs_diff": 0.0,
+  "per_window_ms_per_window": 60.128,
+  "batched_ms_per_window": 23.924,
+  "note": "Times are medians over recordings divided by the mean window count.",
+  "image_encoder_ms_per_window": 18.71
+ },
+ "coresidence": {
+  "video_repeat_ms": 0.964,
+  "head_repeat_ms": 0.626,
+  "alternating_ms": 18.019
+ },
+ "merged_video_head": {
+  "sequences": 1,
+  "windows": 95,
+  "identical_windows": 95,
+  "max_abs_diff": 0.0,
+  "pipeline_separate_ms": 60.971,
+  "pipeline_merged_ms": 53.799
+ }
+}

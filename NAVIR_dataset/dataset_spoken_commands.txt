@@ -1,0 +1,1476 @@
+1. Move the [object] into the [location]
+Command #
+
+Object
+
+Location
+
+Sentence
+
+1
+
+Blue Cube
+
+Box
+
+Move the blue cube into the box.
+
+2
+
+Blue Cube
+
+Box
+
+Transfer the blue cube into the box.
+
+3
+
+Blue Cube
+
+Box
+
+Relocate the blue cube into the box.
+
+4
+
+Blue Cube
+
+Box
+
+Shift the blue cube into the box.
+
+5
+
+Blue Cube
+
+Box
+
+Bring the blue cube into the box.
+
+6
+
+Blue Cube
+
+Bin
+
+Move the blue cube into the bin.
+
+7
+
+Blue Cube
+
+Bin
+
+Transfer the blue cube into the bin.
+
+8
+
+Blue Cube
+
+Bin
+
+Relocate the blue cube into the bin.
+
+9
+
+Blue Cube
+
+Bin
+
+Shift the blue cube into the bin.
+
+10
+
+Blue Cube
+
+Bin
+
+Bring the blue cube into the bin.
+
+11
+
+Yellow Cube
+
+Box
+
+Move the yellow cube into the box.
+
+12
+
+Yellow Cube
+
+Box
+
+Transfer the yellow cube into the box.
+
+13
+
+Yellow Cube
+
+Box
+
+Relocate the yellow cube into the box.
+
+14
+
+Yellow Cube
+
+Box
+
+Shift the yellow cube into the box.
+
+15
+
+Yellow Cube
+
+Box
+
+Bring the yellow cube into the box.
+
+16
+
+Yellow Cube
+
+Bin
+
+Move the yellow cube into the bin.
+
+17
+
+Yellow Cube
+
+Bin
+
+Transfer the yellow cube into the bin.
+
+18
+
+Yellow Cube
+
+Bin
+
+Relocate the yellow cube into the bin.
+
+19
+
+Yellow Cube
+
+Bin
+
+Shift the yellow cube into the bin.
+
+20
+
+Yellow Cube
+
+Bin
+
+Bring the yellow cube into the bin.
+
+21
+
+Green Cube
+
+Box
+
+Move the green cube into the box.
+
+22
+
+Green Cube
+
+Box
+
+Transfer the green cube into the box.
+
+23
+
+Green Cube
+
+Box
+
+Relocate the green cube into the box.
+
+24
+
+Green Cube
+
+Box
+
+Shift the green cube into the box.
+
+25
+
+Green Cube
+
+Box
+
+Bring the green cube into the box.
+
+26
+
+Green Cube
+
+Bin
+
+Move the green cube into the bin.
+
+27
+
+Green Cube
+
+Bin
+
+Transfer the green cube into the bin.
+
+28
+
+Green Cube
+
+Bin
+
+Relocate the green cube into the bin.
+
+29
+
+Green Cube
+
+Bin
+
+Shift the green cube into the bin.
+
+30
+
+Green Cube
+
+Bin
+
+Bring the green cube into the bin.
+
+31
+
+White Ball
+
+Box
+
+Move the white ball into the box.
+
+32
+
+White Ball
+
+Box
+
+Transfer the white ball into the box.
+
+33
+
+White Ball
+
+Box
+
+Relocate the white ball into the box.
+
+34
+
+White Ball
+
+Box
+
+Shift the white ball into the box.
+
+35
+
+White Ball
+
+Box
+
+Bring the white ball into the box.
+
+36
+
+White Ball
+
+Bin
+
+Move the white ball into the bin.
+
+37
+
+White Ball
+
+Bin
+
+Transfer the white ball into the bin.
+
+38
+
+White Ball
+
+Bin
+
+Relocate the white ball into the bin.
+
+39
+
+White Ball
+
+Bin
+
+Shift the white ball into the bin.
+
+40
+
+White Ball
+
+Bin
+
+Bring the white ball into the bin.
+
+41
+
+Mouse
+
+Box
+
+Move the mouse into the box.
+
+42
+
+Mouse
+
+Box
+
+Transfer the mouse into the box.
+
+43
+
+Mouse
+
+Box
+
+Relocate the mouse into the box.
+
+44
+
+Mouse
+
+Box
+
+Shift the mouse into the box.
+
+45
+
+Mouse
+
+Box
+
+Bring the mouse into the box.
+
+46
+
+Mouse
+
+Bin
+
+Move the mouse into the bin.
+
+47
+
+Mouse
+
+Bin
+
+Transfer the mouse into the bin.
+
+48
+
+Mouse
+
+Bin
+
+Relocate the mouse into the bin.
+
+49
+
+Mouse
+
+Bin
+
+Shift the mouse into the bin.
+
+50
+
+Mouse
+
+Bin
+
+Bring the mouse into the bin.
+
+51
+
+Battery
+
+Box
+
+Move the battery into the box.
+
+52
+
+Battery
+
+Box
+
+Transfer the battery into the box.
+
+53
+
+Battery
+
+Box
+
+Relocate the battery into the box.
+
+54
+
+Battery
+
+Box
+
+Shift the battery into the box.
+
+55
+
+Battery
+
+Box
+
+Bring the battery into the box.
+
+56
+
+Battery
+
+Bin
+
+Move the battery into the bin.
+
+57
+
+Battery
+
+Bin
+
+Transfer the battery into the bin.
+
+58
+
+Battery
+
+Bin
+
+Relocate the battery into the bin.
+
+59
+
+Battery
+
+Bin
+
+Shift the battery into the bin.
+
+60
+
+Battery
+
+Bin
+
+Bring the battery into the bin.
+
+2. Pick-up the [object]
+Command #
+
+Object
+
+Location
+
+Sentence
+
+61
+
+Blue Cube
+
+-
+
+Pick up the blue cube.
+
+62
+
+Blue Cube
+
+-
+
+Grab the blue cube.
+
+63
+
+Blue Cube
+
+-
+
+Lift the blue cube.
+
+64
+
+Blue Cube
+
+-
+
+Collect the blue cube.
+
+65
+
+Blue Cube
+
+-
+
+Take the blue cube.
+
+66
+
+Yellow Cube
+
+-
+
+Pick up the yellow cube.
+
+67
+
+Yellow Cube
+
+-
+
+Grab the yellow cube.
+
+68
+
+Yellow Cube
+
+-
+
+Lift the yellow cube.
+
+69
+
+Yellow Cube
+
+-
+
+Collect the yellow cube.
+
+70
+
+Yellow Cube
+
+-
+
+Take the yellow cube.
+
+71
+
+Green Cube
+
+-
+
+Pick up the green cube.
+
+72
+
+Green Cube
+
+-
+
+Grab the green cube.
+
+73
+
+Green Cube
+
+-
+
+Lift the green cube.
+
+74
+
+Green Cube
+
+-
+
+Collect the green cube.
+
+75
+
+Green Cube
+
+-
+
+Take the green cube.
+
+76
+
+White Ball
+
+-
+
+Pick up the white ball.
+
+77
+
+White Ball
+
+-
+
+Grab the white ball.
+
+78
+
+White Ball
+
+-
+
+Lift the white ball.
+
+79
+
+White Ball
+
+-
+
+Collect the white ball.
+
+80
+
+White Ball
+
+-
+
+Take the white ball.
+
+81
+
+Mouse
+
+-
+
+Pick up the mouse.
+
+82
+
+Mouse
+
+-
+
+Grab the mouse.
+
+83
+
+Mouse
+
+-
+
+Lift the mouse.
+
+84
+
+Mouse
+
+-
+
+Collect the mouse.
+
+85
+
+Mouse
+
+-
+
+Take the mouse.
+
+86
+
+Battery
+
+-
+
+Pick up the battery.
+
+87
+
+Battery
+
+-
+
+Grab the battery.
+
+88
+
+Battery
+
+-
+
+Lift the battery.
+
+89
+
+Battery
+
+-
+
+Collect the battery.
+
+90
+
+Battery
+
+-
+
+Take the battery.
+
+3. Place the [object] in the [location]
+Command #
+
+Object
+
+Location
+
+Sentence
+
+91
+
+Blue Cube
+
+Box
+
+Place the blue cube in the box.
+
+92
+
+Blue Cube
+
+Box
+
+Put the blue cube in the box.
+
+93
+
+Blue Cube
+
+Box
+
+Set the blue cube in the box.
+
+94
+
+Blue Cube
+
+Bin
+
+Place the blue cube in the bin.
+
+95
+
+Blue Cube
+
+Bin
+
+Put the blue cube in the bin.
+
+96
+
+Blue Cube
+
+Bin
+
+Set the blue cube in the bin.
+
+97
+
+Yellow Cube
+
+Box
+
+Place the yellow cube in the box.
+
+98
+
+Yellow Cube
+
+Box
+
+Put the yellow cube in the box.
+
+99
+
+Yellow Cube
+
+Box
+
+Set the yellow cube in the box.
+
+100
+
+Yellow Cube
+
+Bin
+
+Place the yellow cube in the bin.
+
+101
+
+Yellow Cube
+
+Bin
+
+Put the yellow cube in the bin.
+
+102
+
+Yellow Cube
+
+Bin
+
+Set the yellow cube in the bin.
+
+103
+
+Green Cube
+
+Box
+
+Place the green cube in the box.
+
+104
+
+Green Cube
+
+Box
+
+Put the green cube in the box.
+
+105
+
+Green Cube
+
+Box
+
+Set the green cube in the box.
+
+106
+
+Green Cube
+
+Bin
+
+Place the green cube in the bin.
+
+107
+
+Green Cube
+
+Bin
+
+Put the green cube in the bin.
+
+108
+
+Green Cube
+
+Bin
+
+Set the green cube in the bin.
+
+109
+
+White Ball
+
+Box
+
+Place the white ball in the box.
+
+110
+
+White Ball
+
+Box
+
+Put the white ball in the box.
+
+111
+
+White Ball
+
+Box
+
+Set the white ball in the box.
+
+112
+
+White Ball
+
+Bin
+
+Place the white ball in the bin.
+
+113
+
+White Ball
+
+Bin
+
+Put the white ball in the bin.
+
+114
+
+White Ball
+
+Bin
+
+Set the white ball in the bin.
+
+115
+
+Mouse
+
+Box
+
+Place the mouse in the box.
+
+116
+
+Mouse
+
+Box
+
+Put the mouse in the box.
+
+117
+
+Mouse
+
+Box
+
+Set the mouse in the box.
+
+118
+
+Mouse
+
+Bin
+
+Place the mouse in the bin.
+
+119
+
+Mouse
+
+Bin
+
+Put the mouse in the bin.
+
+120
+
+Mouse
+
+Bin
+
+Set the mouse in the bin.
+
+121
+
+Battery
+
+Box
+
+Place the battery in the box.
+
+122
+
+Battery
+
+Box
+
+Put the battery in the box.
+
+123
+
+Battery
+
+Box
+
+Set the battery in the box.
+
+124
+
+Battery
+
+Bin
+
+Place the battery in the bin.
+
+125
+
+Battery
+
+Bin
+
+Put the battery in the bin.
+
+126
+
+Battery
+
+Bin
+
+Set the battery in the bin.
+
+4. Go to HOME/START/UP/READY/[object]/[location]
+Command #
+
+Object
+
+Location
+
+Sentence
+
+127
+
+Blue Cube
+
+-
+
+Go to the blue cube.
+
+128
+
+Blue Cube
+
+-
+
+Go above the blue cube.
+
+129
+
+Blue Cube
+
+-
+
+Position over the blue cube.
+
+130
+
+Yellow Cube
+
+-
+
+Go to the yellow cube.
+
+131
+
+Yellow Cube
+
+-
+
+Go above the yellow cube.
+
+132
+
+Yellow Cube
+
+-
+
+Position over the yellow cube.
+
+133
+
+Green Cube
+
+-
+
+Go to the green cube.
+
+134
+
+Green Cube
+
+-
+
+Go above the green cube.
+
+135
+
+Green Cube
+
+-
+
+Position over the green cube.
+
+136
+
+White Ball
+
+-
+
+Go to the white ball.
+
+137
+
+White Ball
+
+-
+
+Go above the white ball.
+
+138
+
+White Ball
+
+-
+
+Position over the white ball.
+
+139
+
+Mouse
+
+-
+
+Go to the mouse.
+
+140
+
+Mouse
+
+-
+
+Go above the mouse.
+
+141
+
+Mouse
+
+-
+
+Position over the mouse.
+
+142
+
+Battery
+
+-
+
+Go to the battery.
+
+143
+
+Battery
+
+-
+
+Go above the battery.
+
+144
+
+Battery
+
+-
+
+Position over the battery.
+
+145
+
+Box
+
+-
+
+Go to the box.
+
+146
+
+Box
+
+-
+
+Go above the box.
+
+147
+
+Box
+
+-
+
+Position over the box.
+
+148
+
+Bin
+
+-
+
+Go to the bin.
+
+149
+
+Bin
+
+-
+
+Go above the bin.
+
+150
+
+Bin
+
+-
+
+Position over the bin.
+
+151, 152
+
+HOME/START
+
+-
+
+Go to the home/start position.
+
+153, 154
+
+HOME/START
+
+-
+
+Return to home/start.
+
+155, 156
+
+HOME/START
+
+-
+
+Go to home/start.
+
+157, 158
+
+HOME/START
+
+-
+
+Home/start.
+
+159
+
+UP
+
+-
+
+Go to the up position.
+
+160
+
+UP
+
+-
+
+Go up.
+
+161
+
+UP
+
+-
+
+Up.
+
+162
+
+READY
+
+-
+
+Go to the ready position.
+
+163
+
+READY
+
+-
+
+Go to ready.
+
+164
+
+READY
+
+-
+
+Get ready.
+
+165
+
+READY
+
+-
+
+Ready.
+
+5. Rotate the [object] clockwise
+Command #
+
+Object
+
+Location
+
+Sentence
+
+166
+
+Blue Cube
+
+-
+
+Rotate the blue cube clockwise.
+
+167
+
+Blue Cube
+
+-
+
+Turn the blue cube clockwise.
+
+168
+
+Blue Cube
+
+-
+
+Spin the blue cube clockwise.
+
+169
+
+Yellow Cube
+
+-
+
+Rotate the yellow cube clockwise.
+
+170
+
+Yellow Cube
+
+-
+
+Turn the yellow cube clockwise.
+
+171
+
+Yellow Cube
+
+-
+
+Spin the yellow cube clockwise.
+
+172
+
+Green Cube
+
+-
+
+Rotate the green cube clockwise.
+
+173
+
+Green Cube
+
+-
+
+Turn the green cube clockwise.
+
+174
+
+Green Cube
+
+-
+
+Spin the green cube clockwise.
+
+175
+
+White Ball
+
+-
+
+Rotate the white ball clockwise.
+
+176
+
+White Ball
+
+-
+
+Turn the white ball clockwise.
+
+177
+
+White Ball
+
+-
+
+Spin the white ball clockwise.
+
+178
+
+Mouse
+
+-
+
+Rotate the mouse clockwise.
+
+179
+
+Mouse
+
+-
+
+Turn the mouse clockwise.
+
+180
+
+Mouse
+
+-
+
+Spin the mouse clockwise.
+
+181
+
+Battery
+
+-
+
+Rotate the battery clockwise.
+
+182
+
+Battery
+
+-
+
+Turn the battery clockwise.
+
+183
+
+Battery
+
+-
+
+Spin the battery clockwise.

@@ -1,0 +1,1 @@
+printf '%s' '2e3c:5558:i' | sudo tee /sys/module/usb_storage/parameters/quirks

@@ -1,0 +1,5 @@
+# Analysis fusion. Quantization/conversion compatibility must be demonstrated
+# before reporting this variant as deployable on AKD1000.
+model:
+  fusion_mode: gated
+  fusion_dim: 256

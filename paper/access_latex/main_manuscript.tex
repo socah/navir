@@ -1,0 +1,1088 @@
+\documentclass{ieeeaccess}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+
+\graphicspath{{figures/}}
+
+\pdfmapfile{+t1-formata.map}
+\pdfmapfile{+t1-giovannistd.map}
+\pdfmapfile{+t1-helvetica.map}
+\pdfmapfile{+t1-times.map}
+
+
+\usepackage[backend=biber,style=ieee,citestyle=numeric,sorting=none,doi=false,isbn=false,url=false]{biblatex}
+\addbibresource{navir_better.bib}
+
+% Clickable cross-references (citations, sections, tables, figures, equations).
+% hyperref is loaded after biblatex so its bibliography hooks are installed correctly.
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+% IEEE Access cite style: wrap each citation in its own brackets, e.g. [1], [2], [3].
+% Must follow hyperref so \bibhyperref is defined.
+\DeclareCiteCommand{\cite}
+  {}
+  {\printtext[bibhyperref]{\mkbibbrackets{\usebibmacro{citeindex}\printfield{labelnumber}}}}
+  {\addcomma\space}
+  {\usebibmacro{postnote}}
+
+\usepackage{bm}
+\makeatletter
+\AtBeginDocument{\DeclareMathVersion{bold}
+\SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
+\SetSymbolFont{NewLetters}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathrm}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathit}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathbf}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathtt}{bold}{OT1}{pcr}{b}{n}
+\SetSymbolFont{symbols}{bold}{OMS}{cmsy}{b}{n}
+\renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
+\makeatother
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
+\doi{10.1109/ACCESS.XXXX.DOI}
+
+\title{NAVIR: Neuromorphic Audio-Visual Speech Recognition for Robust Human--Robot Interaction on
+Edge Hardware}
+
+\author{
+\uppercase{Leonidas Delimpasis}\authorrefmark{1},
+\uppercase{Panagiota Moraiti}\authorrefmark{2},
+\uppercase{Antonis Porichis}\authorrefmark{3},
+\uppercase{Panos Chatzakos}\authorrefmark{2,3}, and
+\uppercase{Michalis Karamousadakis}\authorrefmark{1}}
+
+\address[1]{Plaixus Ltd., Spyrou Patsi 62, 11855, Athens, Greece}
+\address[2]{Tech Hive Labs, 280 Kifisias Ave., 152 32 Halandri, Greece}
+\address[3]{AI Innovation Centre, University of Essex, Little Abington, CB21 6GP Cambridge, U.K.}
+
+\tfootnote{This work was carried out within the NAVIR project, which received funding from the
+European Union's Horizon Europe Research and Innovation Programme (dAIEDGE) under Grant Agreement
+No.\ 101120726.}
+
+\markboth%
+{L. Delimpasis et al.: NAVIR: Neuromorphic AVSR for Robust Human--Robot Interaction on Edge
+Hardware}%
+{L. Delimpasis et al.: NAVIR: Neuromorphic AVSR for Robust Human--Robot Interaction on Edge Hardware}
+
+\corresp{Corresponding author: Leonidas Delimpasis (e-mail: leonidasd@disroot.org).}
+
+\begin{abstract}
+Voice-controlled interaction in industrial settings is hampered by acoustic noise, which severely
+degrades audio-only speech recognition. Audio-visual speech recognition (AVSR) adds lip-motion cues to
+the audio stream, but deployment must respect the constraints of edge hardware. We present NAVIR, a
+deployment-oriented, host-assisted AVSR system whose encoders run on the BrainChip AKD1000 neuromorphic
+processor, which supports only sequential convolutional inference. Separate AkidaNet-based modules encode
+frames, video clips and log-mel audio, and a lightweight predictor head fuses them. On GRID at $-10$\,dB
+signal-to-noise ratio (SNR), the quantized audio-visual model reaches 14.0\% word error rate (WER) on
+unseen speakers and 3.5\% on overlapped speakers, against 18.0\% and 15.3\% for audio-only models. On a
+six-speaker robot-command corpus at the same SNR, it reaches 0.8\% WER on speakers seen in training,
+while leave-one-speaker-out evaluation of a float model averages 31.7\%, leaving new users as the main
+challenge. Measured on a Raspberry Pi 5, the AKD1000 uses 1.5--1.9 times less energy per inference than
+the Akida software runtime on the robot-command models, whereas optimised TensorFlow Lite (TFLite)
+execution on the Pi CPU uses less whole-system energy in every case. Isolating on-chip computation, its
+encoders use an estimated 13--36\% less energy per inference than TFLite on the robot-command models.
+Reprogramming between components accounts for most chip latency, and batching each sentence's windows
+lowers energy per inference 2.1--5.5 times, but at the task's window rate the card's 1.7\,W idle draw
+keeps the accelerated system above CPU-only execution.
+\end{abstract}
+
+\begin{keywords}
+Akida, audio-visual speech recognition, BrainChip, edge computing, energy efficiency, human-robot
+interaction, lip reading, neuromorphic hardware, spiking neural networks.
+\end{keywords}
+
+\titlepgskip=-21pt
+
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+
+\PARstart{S}{peech} is one of the most natural modalities for human-machine interaction, yet its
+deployment in industrial environments remains limited because acoustic noise from machinery,
+ventilation and ambient activity sharply degrades the performance of audio-only automatic speech
+recognition (ASR). Workers therefore fall back on manual interfaces such as keypads, touchscreens or
+physical switches, which slow workflows and can compromise safety in tasks that require both hands
+free. The human perceptual system mitigates this fragility by integrating the visual appearance of
+the speaker's mouth, an effect captured most vividly by the McGurk illusion~\cite{Mcgurk_1976}.
+Audio-visual speech recognition (AVSR) systems aim to exploit the same redundancy and have been
+shown to deliver substantial robustness gains at low signal-to-noise ratios.
+
+Modern high-accuracy AVSR pipelines rely on three-dimensional convolutions, attention-based encoders,
+conformer back-ends or large transformer language models. These choices increase computation, memory
+demand and operator-support requirements on embedded, battery-powered or thermally constrained
+platforms, creating a tension between recognition performance and deployment feasibility that is central
+to embedded multimodal speech interfaces. Because deployment cost also depends on model size, precision
+and runtime optimisation, conventional edge implementations must be considered alongside neuromorphic
+execution.
+
+Neuromorphic processors offer one possible route through this tension. Inspired by biological neural
+systems, they process sparse, event-driven spikes rather than dense floating-point activations, so
+that energy consumption can scale with network activity rather than nominal compute capacity. The
+BrainChip AKD1000 is a commercially available neuromorphic system-on-chip that natively executes
+convolution-based spiking neural networks (SNNs) compiled via the Akida MetaTF/CNN2SNN toolchain. It
+connects to a host platform, in our case a Raspberry Pi 5, via PCIe. The host performs preprocessing,
+decoding and application orchestration, while the accelerator executes the converted neural encoders (and
+the single-modality predictor head). This study examines the practical consequences of fitting a
+multi-stream, temporally structured recognition task to this hardware, including its accuracy, mapping
+and energy trade-offs.
+
+\textbf{Contributions.} NAVIR is a hardware-constrained system-integration study. Its encoders,
+connectionist temporal classification (CTC) objective, feature concatenation, noise augmentation,
+quantization-aware training and grammar search are established components, and we do not claim them as
+algorithmic novelty. The contributions are:
+\begin{itemize}
+\item A host-assisted AVSR implementation whose encoders satisfy the constraints of the AKD1000
+(no 3D convolutions, no recurrent layers, no attention, fixed quantization) by factorising spatial
+and temporal encoding into separate AkidaNet-based stages.
+\item An evaluation on GRID and on an internal six-speaker robot-command corpus, including
+leave-one-speaker-out folds, matched conventional baselines, and ablations of modality, noise
+augmentation, quantization, decoding, fusion and windowing.
+\item Recognition accuracy measured on the AKD1000 over complete test partitions, together with
+evidence that the Akida software runtime is not always an exact proxy for the chip.
+\item An energy analysis that separates theoretical operation-count estimates from measured
+whole-system energy across CPU and neuromorphic runtimes on a Raspberry Pi 5, reported separately
+for each model and modality, with an estimate of the chip's own forward-computation energy.
+\item An interactive demonstration coupling the pipeline to a uFactory xArm 6 robotic arm, and a
+public implementation\footnote{\url{https://github.com/socah/navir}} of the training, conversion,
+evaluation and measurement pipelines.
+\end{itemize}
+
+The remainder of the paper is organised as follows. Section~\ref{sec:related} reviews related AVSR,
+neuromorphic and lip-reading work. Section~\ref{sec:method} describes the NAVIR architecture,
+decoding and deployment. Section~\ref{sec:datasets} introduces the evaluation corpora, and
+Section~\ref{sec:setup} the experimental setup. Recognition results and ablations are reported in
+Section~\ref{sec:results}, followed by the energy and power analysis in Section~\ref{sec:energy}.
+Section~\ref{sec:demo} presents the robot demonstration, Section~\ref{sec:discussion} discusses
+limitations and future work, and Section~\ref{sec:conclusion} concludes. The appendices give the
+per-component hardware mapping, CPU runtime details and the layer composition of every module.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Lip Reading and Noise-Robust AVSR}
+\label{ssec:lipreading}
+The GRID corpus~\cite{Cooke_2006} is the standard sentence-level benchmark for lip reading, where
+published evaluation is almost exclusively visual-only. LipNet~\cite{Assael_2016} established the modern
+baseline by combining three-dimensional spatio-temporal CNNs with bidirectional GRUs and CTC
+loss, achieving 4.8\% WER on the overlapped split and 11.4\% on unseen
+speakers. The Watch, Listen, Attend, and Spell (WLAS) architecture~\cite{Chung_2016} added
+attention-based sequence-to-sequence decoding and curriculum learning, reaching 3.0\% WER.
+LCANet~\cite{Xu_2018a} addressed CTC's conditional-independence assumption via cascaded attention-CTC
+decoding, reaching 2.9\% WER. LipSound~\cite{Qu_2019} reconstructed the mel-spectrogram from lip video
+and ran ASR on the result, reaching 2.5\% WER. DualLip~\cite{Chen_2020b} introduced a
+generation/recognition dual learning scheme, reaching 2.71\% WER. HLR-Net~\cite{Sarhan_2021} combined
+inception modules with attention-CTC, reaching 3.3\% WER overlapped and 9.7\% unseen.
+LCSNet~\cite{Xue_2022} added channel-attention and selective-feature fusion, reaching 2.3\% WER. The
+landmark-guided cross-speaker model of Wu \emph{et al.}~\cite{Wu_2024}, built on a hybrid
+CTC/attention conformer back-end with mutual-information regularisation, reached 1.83\% WER overlapped
+and 10.21\% unseen. Table~\ref{tab:grid_sota} summarises these published GRID benchmarks. Across this
+literature, attention-augmented decoders consistently improve over CTC alone, stronger visual
+front-ends yield substantial gains, and the gap between overlapped and unseen-speaker performance
+remains large.
+
+\begin{table}[t]
+\centering
+\caption{Published visual-only lip-reading WER on the GRID corpus. These systems rely on 3D
+convolutions, recurrent layers or attention, which the AKD1000 does not support, and do not use our
+grammar-constrained decoder. They serve as published context for the GRID comparisons in
+Sections~\ref{ssec:conventional} and~\ref{sec:energy}.}
+\label{tab:grid_sota}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & Year & Setting & WER (\%) \\
+\midrule
+LipNet~\cite{Assael_2016}            & 2016 & Overlapped & 4.80 \\
+WLAS~\cite{Chung_2016}                & 2017 & Overlapped & 3.00 \\
+LCANet~\cite{Xu_2018a}                & 2018 & Overlapped & 2.90 \\
+LipSound~\cite{Qu_2019}               & 2019 & Overlapped & 2.50 \\
+DualLip~\cite{Chen_2020b}             & 2020 & Overlapped & 2.71 \\
+HLR-Net~\cite{Sarhan_2021}            & 2021 & Overlapped & 3.30 \\
+LCSNet~\cite{Xue_2022}                & 2023 & Overlapped & 2.30 \\
+Wu \emph{et al.}~\cite{Wu_2024}       & 2024 & Overlapped & 1.83 \\
+\midrule
+LipNet~\cite{Assael_2016}            & 2016 & Unseen     & 11.40 \\
+HLR-Net~\cite{Sarhan_2021}            & 2021 & Unseen     & 9.70 \\
+Wu \emph{et al.}~\cite{Wu_2024}       & 2024 & Unseen     & 10.21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Beyond GRID, LRW~\cite{Chung_2016a}, LRS2~\cite{Afouras_2018a}, LRS3~\cite{Afouras_2018},
+TCD-TIMIT~\cite{Harte_2015}, AVSpeech~\cite{Ephrat_2018} and ASPIRE~\cite{Gogate_2020} extend AVSR
+coverage to in-the-wild sentences and noisy acoustic conditions. Audio-visual speech recognition has
+also been studied in realistic mobile and automotive environments. RUSAVIC~\cite{Ivanko_2022_RUSAVIC}
+provides synchronised multi-angle smartphone recordings of 20 drivers in real vehicle conditions,
+including moving and parked cars with open and closed windows, capturing natural environmental noise
+that differs from synthetically mixed background noise. AVCRFormer~\cite{Ryumin_2024_AVCRFormer}
+investigates a regulated transformer and spatio-temporal fusion for driver-assistive AVSR, while
+Ivanko \emph{et al.}~\cite{Ivanko_2017_HighSpeed} explore high-speed video acquisition to improve
+robustness under acoustic noise, in contrast to NAVIR's conventional frame rates.
+
+To improve recognition scale and deployment efficiency on conventional hardware, several lines of work
+target training data, streaming latency or lightweight backbones. Auto-AVSR~\cite{Ma_2023_AutoAVSR}
+expands LRS2/LRS3 training with automatically transcribed AVSpeech and VoxCeleb2 recordings,
+demonstrating the impact of training scale and pseudo-labelling. For low-latency online transcription,
+Ma \emph{et al.}~\cite{Ma_2023_Streaming} combine chunk-wise attention, causal convolutions, triggered
+attention and alignment regularisation, whereas NAVIR decodes complete command utterances rather than
+online streaming transcripts. On mobile-oriented architectures,
+MobiVSR~\cite{Shrivastava_2019_MobiVSR} combines depthwise 3D convolutions and channel shuffling for
+isolated-word lip reading on LRW, and Ma \emph{et al.}~\cite{Ma_2021_Efficient} pair distillation with
+depthwise-separable temporal convolutions on LRW and LRW-1000. These efficient conventional designs
+motivate our comparison against lightweight non-neuromorphic CPU baselines alongside large GRID models.
+
+\subsection{AVSR in Human--Robot Interaction}
+Several prior studies have integrated visual or audio-visual speech recognition into robotic platforms.
+Goetzee \emph{et al.}~\cite{Goetzee_2024_HRI} combine active-speaker detection and Auto-AVSR in a
+Pepper-based HRI study with 26 participants under controlled, noiseless, non-interactive conditions.
+Farshian Abbasi \emph{et al.}~\cite{Abbasi_2025_Surena} integrate Persian visual speech recognition
+into the Surena-V humanoid robot. NAVIR builds on this HRI paradigm, shifting focus from unconstrained
+cloud or workstation models in clean settings to noise-robust command recognition mapped onto an
+embedded neuromorphic co-processor. Because the related AVSR and HRI studies above span different
+datasets, output units and evaluation protocols, direct numerical ranking across them is not meaningful.
+
+\subsection{Neuromorphic Architectures for Spiking Neural Networks}
+The development of hardware-compatible SNN architectures has accelerated alongside the maturation of
+neuromorphic processors such as Intel Loihi, IBM TrueNorth and BrainScaleS. The motivation across
+this body of work is that SNNs, by virtue of their event-driven computation, can in principle replace
+energy-intensive multiply-accumulate (MAC) operations with sparse synaptic accumulate (AC) operations.
+For speech and lip-reading benchmarks in the neuromorphic domain, DVS-Lip-Audio~\cite{Tan_2022}
+provides event-based audio-visual lip data, while SHD/SSC~\cite{Cramer_2019} and the broader Speech
+Commands corpus~\cite{Warden_2018} serve as audio-only benchmarks.
+
+Early convolutional SNN architectures established the feasibility of directly training deep spiking
+networks via surrogate gradients. The spatio-temporal backpropagation framework of Wu \emph{et
+al.}~\cite{Wu_2017} unrolled leaky integrate-and-fire dynamics across time and approximated the
+non-differentiable spike function with a smooth surrogate. Deep residual SNNs followed:
+SEW-ResNet~\cite{Fang_2021} and MS-ResNet~\cite{Hu_2021} demonstrated that residual connections could
+be applied within spiking networks. To bridge the gap with transformer-based ANNs,
+Spikformer~\cite{Zhou_2023} introduced spiking self-attention with binary query, key and value
+tensors, and the Spike-driven Transformer~\cite{Yao_2023} redesigned attention as a mask-and-add
+operation.
+
+Beyond classification, SNNs have been extended to time series~\cite{Lv_2024} and to audio-visual
+settings. He \emph{et al.}~\cite{He_2025} propose the S-CMRL framework, combining cross-modal
+complementary attention with semantic-alignment loss. Li \emph{et al.}~\cite{Li_2024} introduce a
+Tucker-fusion transformer to couple binary spike sequences with floating-point representations. Liu
+\emph{et al.}~\cite{Liu_2024} use dynamic-vision-sensor lip events as cues for cross-modal attention.
+The AKD1000 imposes a stricter regime, since it supports only sequential convolutional inference,
+precluding recurrence and attention. We therefore build on the convolutional SNN literature.
+
+\subsection{Applications of the BrainChip AKD1000}
+The AKD1000 is a first-generation digital neuromorphic system-on-chip whose architecture supports the
+conversion of pre-trained CNNs into SNN-compatible models via the MetaTF/CNN2SNN toolchain. Lunghi
+\emph{et al.}~\cite{Lunghi_2025} provide a rigorous quantitative evaluation in a space-applications
+context, reporting EuroSAT inference energies of 0.63--1.38\,mJ per frame at 0.66--1.41\,ms latency
+for 4-bit-quantized CNNs, and a 911\,mW idle floor that dominates the runtime budget on constrained
+platforms. Chemnitz and Ermis~\cite{Chemnitz_2025} compare the AKD1000 directly to an NVIDIA GTX 1080
+and report 99.5\% lower energy and 76.7\% lower latency on a GXNOR MNIST classifier, with the latency
+margin shrinking on a YOLOv2 detector. Lenz and McLelland~\cite{Lenz_2024} apply the AKD1000 to
+maritime ship detection via a two-stage AkidaNet/YOLOv5 pipeline, reducing total energy to less than
+a quarter of a Jetson-Nano-only baseline. Benoot \emph{et al.}~\cite{Benoot_2024} integrate the
+AKD1000 into a heterogeneous on-board satellite data-processing unit. In the biomedical domain, Lutes
+\emph{et al.}~\cite{Lutes_2024} exploit on-chip edge learning for individualised braking-intent EEG
+classification, and Br{\aa}tman and Dow~\cite{Bratman_2023} characterise edge-learning hyperparameters
+for intracranial-pathology CT classification. Across these works, the primary limits of the AKD1000
+are single-node model capacity, the idle floor and constraints on architectural primitives.
+
+In summary, conventional AVSR and robot-interaction systems rely on 3D convolutions, recurrence or
+attention running on workstation or mobile CPUs and GPUs, whereas existing audio-visual SNNs rely on
+spiking attention mechanisms that cannot map onto the AKD1000. Conversely, deployed AKD1000 studies
+have focused on single-frame vision, EEG or CT tasks rather than multi-stream audio-visual speech.
+NAVIR addresses this gap as a hardware-constrained deployment study, adapting multimodal command
+recognition to the AKD1000 and measuring its accuracy, mapping and whole-system energy against
+efficient conventional CPU baselines on the same embedded host.
+
+\section{Proposed System}
+\label{sec:method}
+
+\subsection{Architecture Overview}
+The system takes as input the cropped lip region of a speaker, extracted from video using the
+off-the-shelf MediaPipe Face Landmarker model and converted to grayscale, alongside the corresponding
+audio signal. From these two
+streams, the model produces spoken-word predictions at the clip level through a multi-stage
+audio-visual pipeline shown in Figure~\ref{fig:pipeline}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_pipeline.png}
+\caption{NAVIR audio-visual pipeline. Aligned video and audio windows are independently encoded by
+AkidaNet-based per-frame visual and spectrogram-audio encoders and a lightweight Akida-compatible
+temporal-video CNN. Embeddings are concatenated and fed to an MLP predictor head. Neural modules contain
+no 3D convolutions, recurrence or attention. Preprocessing, constrained beam search and the audio-visual
+predictor head run on the host.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Aligned Windowing}
+\label{ssec:windowing}
+Raw video frames and audio are first segmented into overlapping clips using a sliding window. The
+video window is parameterised by its size in frames and a step size, set to roughly one third of the
+window size so adjacent windows share substantial overlap. This produces a dense sequence of
+clip-level predictions that the decoder later aggregates.
+
+The audio (spectrogram) window is an independent hyperparameter, expressed in spectrogram time bins,
+since the two streams are sampled at different rates and the best acoustic context may differ from
+the best visual context. Audio contexts are distributed across the spectrogram to match the number of
+video windows and paired by sequence index, which gives one audio embedding per video embedding at the
+fusion stage. The alignment is approximate: on GRID, nominal centre offsets are smaller than one video
+frame.
+
+\subsection{Frame-Level Visual Encoding}
+Each frame in a clip is independently encoded into a compact embedding using an AkidaNet-based CNN,
+an architecture purpose-designed for the BrainChip Akida hardware. Processing frames individually
+rather than as a volumetric sequence is a deliberate architectural choice, since the AKD1000 does not
+support 3D convolutions, recurrent connections or attention. Factorising encoding into a spatial stage
+(per frame) and a temporal stage (across frames) keeps the neural pipeline hardware-compatible.
+
+\subsection{Video-Clip Temporal Encoding}
+Once each frame has been encoded, the resulting embeddings are stacked along the time axis into a 2D
+representation of the clip (time $\times$ embedding features). A second Akida-compatible network
+applies temporal convolutions across this stack, producing a single video-clip embedding that captures
+motion and short-range temporal dynamics.
+
+\subsection{Spectrogram-Clip Audio Encoding}
+In parallel, the audio is represented by a mel power spectrogram converted to decibels relative to its
+maximum power, rescaled to $[0, 255]$ and padded to a fixed width. Each log-mel context is processed by
+a second AkidaNet-based encoder to yield an audio-clip embedding.
+
+\subsection{Predictor Head and Audio-Visual Fusion}
+The video-clip embedding and the audio-clip embedding are concatenated into a joint audio-visual
+representation, fed to a lightweight multilayer perceptron (MLP) predictor head that outputs a vector of
+logits over the vocabulary, consumed by CTC loss during training and log-softmaxed by the decoder at
+inference time.
+
+\subsection{Constrained Beam-Search Decoding}
+\label{ssec:decoding}
+At inference time, the head produces a token-score matrix of shape $T \times V$ (clip windows $\times$
+vocabulary). We decode it with a CTC prefix beam search that exploits the known grammar of the
+evaluation datasets, whose sentences come from a fixed, finite set. The search separately accumulates
+blank-ending and nonblank-ending path probabilities for each prefix, keeps the best 16 prefixes after
+each window, and considers the 12 highest-scoring tokens per window. An extension is allowed only if
+the resulting prefix belongs to at least one legal sentence, which shrinks the search space. The
+highest-scoring complete sentence among the final beams is returned. If no beam has reached a complete
+sentence, the decoder returns the best partial prefix rather than inventing an unscored suffix.
+
+This decoder substantially simplifies the recognition problem, so our WER is not comparable to
+open-vocabulary systems or to systems with different decoding constraints.
+Section~\ref{ssec:ablations} quantifies its effect on identical model outputs. 
+
+\subsection{Training and Quantization}
+\label{ssec:training}
+The model is trained with CTC loss, which marginalises over all alignments between input frames and
+target tokens via a special blank label, allowing training where only the spoken sentence is
+annotated. Corpus-level word error rate (WER), the sum of edit distances over all utterances divided
+by the total number of reference words, is the primary metric. On the command corpus we additionally
+report command accuracy, which compares the extracted action, object and location, accepting mapped
+synonyms. This differs from exact sentence accuracy, which requires an identical word sequence.
+
+The Akida hardware requires integer-precision weights and activations. Quantization is parameterised
+by three bit-widths, written as a triple $w_{\text{in}}/w/a$, where $w_{\text{in}}$ is the weight
+bit-width of the first layer, $w$ the weight bit-width of all subsequent layers and $a$ the activation
+bit-width. The image encoder and the spectrogram encoder, which receive raw pixel and spectrogram
+inputs respectively, use 8/4/4. The video encoder and the predictor head, which operate on intermediate
+embeddings, use 4/4/4. Quantization is followed by quantization-aware training (QAT). Throughout both
+float and QAT phases we use only $\ell_2$ weight decay, as in the original AkidaNet
+recipe~\cite{noauthor_overview_nodate}, with no magnitude pruning or $\ell_1$ penalty.
+
+\subsection{Conversion and Deployment on the AKD1000}
+\label{ssec:deployment}
+Each quantized component is converted separately with the CNN2SNN toolchain for Akida 1.0 and mapped
+to the device, so components communicate through the host. Because a converted component consumes and
+produces integers, the runtime rescales its outputs by the output step of its final quantizer, so
+features leave every component in the real-valued units that the next component was trained on. The
+AV predictor is the exception. Video and audio features arrive with different quantization step sizes,
+whereas an integer head on the chip takes a single step size at its input. Rescaling them on the host to
+a common step would need 7-bit inputs, whereas the chip's fully connected layers accept at most 4, so the
+AV predictor remains a Keras QAT model on the Pi CPU and AV deployment is hybrid. Table~\ref{tab:akida_mapping} in
+Appendix~\ref{app:mapping} reports the resulting mapping of each component, and our public
+implementation documents the conversion in detail.
+
+\section{Datasets}
+\label{sec:datasets}
+
+\subsection{GRID Audiovisual Sentence Corpus}
+GRID~\cite{Cooke_2006} is a publicly available, canonical sentence-level lip-reading benchmark and our
+primary public evaluation. It contains audio-visual recordings from 34 speakers (speaker 21's video
+is unavailable, leaving 33 speakers), each uttering 1{,}000
+sentences drawn from a fixed six-word grammar:
+\begin{quote}
+\textit{command (4) + colour (4) + preposition (4) + letter (25) + digit (10) + adverb (4)}
+\end{quote}
+For example, ``set blue with H seven again''. The grammar yields up to 64{,}000 distinct sentences. All
+clips are approximately 3\,s long, recorded at 25\,fps and 720$\times$576 pixels, and ship with
+word-level alignments. Standard protocols use either an overlapped split (speakers shared between train
+and test sets) or an unseen-speaker split.
+
+\subsection{NAVIR Industrial-Command Corpus (Internal)}
+\label{ssec:navir_dataset}
+The NAVIR corpus is a custom audio-visual dataset of robot-manipulation commands developed for this
+project. It is an \emph{internal corpus} and is not publicly released. It consists of 183 distinct
+commands drawn from a structured vocabulary of 41 words, organised in five categories.
+\begin{enumerate}
+\item \emph{Move [object] into [location]} (e.g., ``Move the blue cube into the box'').
+\item \emph{Pick up [object]} (e.g., ``Grab the mouse'').
+\item \emph{Place [object] in [location]} (e.g., ``Put the green cube in the box'').
+\item \emph{Go to [object/location/position]} (e.g., ``Go above the blue cube'', ``Return to home'').
+\item \emph{Rotate [object] clockwise} (e.g., ``Spin the battery clockwise'').
+\end{enumerate}
+Objects are: blue cube, yellow cube, green cube, white ball, mouse, battery. Locations are: box, bin.
+Positional targets are: home, up, ready. Each command admits multiple synonymous phrasings (e.g.,
+\emph{move / transfer / relocate / shift / bring}), introducing lexical variation while preserving
+semantic equivalence.
+
+Six anonymised speakers each produced the full set of 183 commands, for 1{,}098 recordings. All
+participants provided informed consent for the recording and use of their data for research purposes.
+The corpus supports two protocols: a sentence-group holdout with speakers shared between partitions,
+and six leave-one-speaker-out folds. Six speakers do not establish demographic diversity or realistic
+industrial recording conditions, which Section~\ref{sec:discussion} discusses.
+
+\subsection{UrbanSound8K Noise Augmentation}
+UrbanSound8K~\cite{Salamon_2014} is a publicly available corpus of 8{,}732 labelled urban-sound excerpts
+of up to 4\,s, drawn from ten classes and pre-folded for ten-fold cross-validation. We use it solely as
+a noise source. Following CochleaNet~\cite{Gogate_2020a}, we extract the mechanical and machinery subset
+(air conditioner, drilling, engine idling, jackhammer), and mix these clips into the clean audio tracks
+of GRID and the NAVIR corpus at SNRs sampled from $\{-15, -10, -5, 0\}$\,dB. The first predefined fold
+is held out for evaluation.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\begin{table}[t]
+\centering
+\caption{Per-dataset training and pre-processing hyperparameters.}
+\label{tab:setup}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& GRID & NAVIR \\
+\midrule
+Batch size                   & 16        & 3 \\
+Float epochs (clean / other) & 30 / 100  & 200 / 200 \\
+QAT epochs (clean / other)   & 15 / 100  & 200 / 200 \\
+Video window (frames)        & 15        & 18 \\
+Video overlap (frames)       & 10        & 12 \\
+Audio (spectrogram) window   & 60        & 60 \\
+Sample rate (Hz)             & 50{,}000  & 32{,}000 \\
+FFT points                   & 2{,}048   & 1{,}024 \\
+Hop length                   & 512       & 320 \\
+Mel bands                    & 112       & 112 \\
+Noise augmentation ratio     & 0.8       & 0.8 \\
+SNR sweep (dB)               & $\{-15,-10,-5,0\}$ & $\{-15,-10,-5,0\}$ \\
+Image encoder ($\alpha$)     & 0.50      & 0.25 \\
+Spec encoder ($\alpha$)      & 0.50      & 0.25 \\
+Video encoder dim ($\alpha$) & 256 (1.0) & 128 (0.5) \\
+Predictor head (units)       & 512, 256  & 256 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:setup} summarises the configurations. On GRID we report the unseen-speaker protocol of
+LipNet~\cite{Assael_2016} (3{,}972 evaluation recordings) and an overlapped-speaker protocol with
+sentence groups disjoint between partitions (6{,}547 recordings), which adapts the other widely reported
+GRID setting rather than reproducing LipNet's fixed list. NAVIR uses a sentence-group overlap partition
+with six speakers (216 evaluation recordings) and six leave-one-speaker-out folds with 183 evaluation
+recordings each. Clean-audio GRID models converge within a shorter budget than noisy-audio and video
+models, hence their shorter schedule. Training applies horizontal-flip augmentation ($p=0.5$) and
+temporal jitter ($p=0.05$). After float training, models are quantized with the scheme of
+Section~\ref{ssec:training} and fine-tuned with QAT.
+
+We refer to the models described in Section~\ref{sec:method} as neuromorphic-compatible (NC) models,
+since their modules are designed to run on the AKD1000. For comparison we also train conventional
+baselines that are not constrained by the chip. The conventional AV baseline combines
+MobileNetV2~\cite{Sandler_2018} visual processing, a temporal convolutional head and
+BC-ResNet-3~\cite{Kim_2021_BCResNet} audio processing, trained with CTC on the same inputs. The
+conventional V baseline omits the audio branch. It is a task-adapted comparison rather than a
+reproduction of a published system, and is trained for 60 epochs on GRID and 200 on NAVIR.
+
+Following the two-partition convention of the author-maintained LipNet
+repository~\cite{Shillingford_LipNet_repo}, the evaluation partition is also
+used for validation. We select checkpoints by CTC validation loss rather than by WER, which we compute
+at test time. All WER values use the grammar-constrained decoder unless stated otherwise.
+
+\section{Recognition Results}
+\label{sec:results}
+
+\input{generated/recognition_main_tables.tex}
+
+\subsection{GRID Word Error Rate}
+\label{ssec:grid}
+Tables~\ref{tab:grid_unseen} and~\ref{tab:grid_overlap} report post-QAT WER on the unseen-speaker and
+overlapped-speaker splits, broken down by training modalities and test condition.
+
+Training on clean audio collapses under noise, with WER above 73\% at 0\,dB in all clean-trained
+configurations, including fusion. Noisy training is the main remedy for audio-only models: at $-10$\,dB
+on unseen speakers, WER falls from 98.28\% to 17.96\%, with no clean-audio penalty on this split (4.14\% to 4.04\%) and a small
+one on overlap (2.37\% to 2.61\%).
+
+Fusion extends robustness at low SNR rather than improving recognition uniformly. On unseen speakers,
+noisy AV improves on noisy A at $-10$\,dB (14.03\% against 17.96\%) and $-15$\,dB (19.95\% against
+33.22\%), while the two are close at $-5$\,dB (10.02\% against 10.59\%). Under clean audio and at 0\,dB,
+audio alone is better (4.04\% against 5.83\%, and 7.15\% against 7.70\%). Video alone reaches 34.89\%. On overlapped speakers the visual model is far
+stronger (6.56\%), and noisy AV improves on noisy A in every condition (3.51\% against 15.30\% at
+$-10$\,dB, and 1.15\% against 2.61\% clean).
+
+\subsection{NAVIR Word Error Rate and Command Accuracy}
+\label{ssec:navir}
+Table~\ref{tab:navir_overlap} shows that on the sentence-group overlap split, where test speakers also
+appear in training, noisy AV stays at or below 1.30\% WER at every SNR and reaches 0.78\% at $-10$\,dB
+with 98.15\% command accuracy, whereas noisy A reaches 30.38\%. Clean-trained models again collapse
+under noise.
+
+These scores do not generalise to new speakers. Table~\ref{tab:navir_speaker05} gives all modalities on
+held-out speaker 05, where post-QAT noisy AV reaches 22.00\% at $-10$\,dB and video alone 30.88\%.
+Table~\ref{tab:navir_folds} extends the float noisy-AV model to all six leave-one-speaker-out folds. At
+$-10$\,dB, WER ranges from 4.24\% to 62.76\%, with a mean of 31.69\% and a between-speaker standard
+deviation of 23.91 points. Table~\ref{tab:navir_semantic} shows the corresponding command accuracy, with a mean of 57.10\% at
+$-10$\,dB and a range of 23.50--92.35\%.
+Taken together, the corpus does not support a claim of robust speaker-independent recognition.
+
+\input{generated/recognition_fold_tables.tex}
+\input{generated/semantic_table.tex}
+
+
+\subsection{Comparison with Conventional Baselines}
+\label{ssec:conventional}
+\input{generated/competitor_table.tex}
+
+Table~\ref{tab:competitors} compares the float NC models with the MobileNetV2-based conventional baselines
+of Section~\ref{sec:setup}, on identical test inputs and with the same decoder. The stronger model depends on
+modality and split. On video alone the conventional
+model is better on every split, by a wide margin on unseen speakers (24.27\% against 37.15\% on GRID,
+and 9.79\% against 21.90\% on NAVIR speaker 05). For fusion, the NC model is better on GRID unseen
+speakers from clean audio down to $-10$\,dB (13.36\% against 14.23\%) but worse at $-15$\,dB. The
+conventional model degrades less at low SNR on GRID overlap, and is much better on NAVIR speaker 05
+(7.77\% against 22.30\% at $-10$\,dB). 
+
+Published GRID results in Table~\ref{tab:grid_sota} are lower still, despite not using our grammar: the
+WER of the NC video model is 3.1--3.6 times that of the published unseen-speaker results and 1.4--3.6
+times on overlap. The constraints of the AKD1000 are plausible contributors to this gap, but our comparisons
+do not isolate their effect from representation, training or data differences. We are not aware of published
+results with this noise protocol on GRID for a direct comparison of fusion.
+
+\subsection{Ablations}
+\label{ssec:ablations}
+\emph{Modality and noise augmentation.} The modality and SNR columns of
+Tables~\ref{tab:grid_unseen}--\ref{tab:navir_speaker05} give these effects, as discussed above.
+
+\input{generated/decoder_table.tex}
+
+\emph{Decoding.} Table~\ref{tab:decoders} applies three decoders to the same logits. Prefix beam search
+alone changes little, but the grammar has a large effect: GRID unseen AV improves from 21.58\% with greedy
+decoding to 14.03\%, and NAVIR speaker 05 AV from 50.05\% to 22.00\%, with command accuracy rising from
+14.21\% to 69.40\%. NAVIR overlap AV improves from 6.77\% to 0.78\%. A substantial part of the apparent
+recognition performance, particularly on the small NAVIR grammar, therefore comes from constraining the
+output, and these scores should not be ranked against unconstrained systems.
+
+\input{generated/quantization_tables.tex}
+
+\emph{Quantization.} Table~\ref{tab:quantization} separates the effect of quantization from that of QAT.
+Immediate quantization can degrade recognition severely: GRID unseen AV at $-10$\,dB moves from 13.36\%
+to 28.32\%, and GRID overlap V from 5.76\% to 21.76\%. QAT recovers most of this loss (14.03\% and
+6.56\%), and occasionally passes the float model, as for GRID unseen V (37.15\% to 34.89\%), but it does
+not do so in general: NAVIR speaker 05 V goes from 21.90\% to 30.88\%.
+
+\input{generated/ablation_tables.tex}
+
+\emph{Fusion design.} Table~\ref{tab:ablation_fusion} uses a shared 30-epoch float panel on GRID unseen.
+Gated fusion gives 15.83\% WER at $-10$\,dB, against 17.42\% for concatenation and 17.66\% for summation,
+with a modest parameter increase. We deployed concatenation and did not evaluate gated fusion on the
+AKD1000.
+
+\emph{Window size and overlap.} Table~\ref{tab:ablation_windows} shows that more overlap does not guarantee
+better recognition: at width 15, both stride 10 (51.20\%) and stride 2 (51.55\%) are much worse than stride
+5 (37.15\%). A shorter window of 12 frames reaches 34.39\% at the same stride, so the deployed 15/5 setting
+is not the best in this panel. Table~\ref{tab:ablation_context} varies the audio context on a common centre
+grid. At $-10$\,dB, widths of 48, 60 and 72 bins give 22.95\%, 19.54\% and 20.41\%, so wider context is not
+uniformly preferable. These float results do not establish a best configuration.
+
+\section{Energy and Power Analysis}
+\label{sec:energy}
+
+\subsection{Theoretical Energy Methodology}
+We adopt the operation-count framework that has become a standard in the SNN/ANN comparison
+literature~\cite{Zhou_2023,Hu_2021,Liu_2024,Kundu_2021}, parameterised by the per-operation energy
+constants reported by Horowitz~\cite{Horowitz_2014} for 45\,nm CMOS. The energy of a conventional ANN
+inference is
+\begin{equation}
+E_\mathrm{ANN} = \mathrm{MACs} \times E_\mathrm{MAC},
+\end{equation}
+with $E_\mathrm{MAC} \approx 3.7$\,pJ. For an SNN, synaptic operations reduce to additions at
+$E_\mathrm{AC} \approx 0.9$\,pJ. We measure the non-zero input-activation rate $r_l$ separately for every
+synaptic layer and weight it by that layer's potential MAC count $M_l$:
+\begin{equation}
+E_\mathrm{SNN} = \sum_l M_l r_l E_\mathrm{AC}.
+\end{equation}
+The corresponding operation-weighted effective firing rate is $r_\mathrm{eff}=\sum_l M_l r_l/\sum_l M_l$,
+which yields a theoretical efficiency gain
+\begin{equation}
+\frac{E_\mathrm{ANN}}{E_\mathrm{SNN}} = \frac{E_\mathrm{MAC}}{E_\mathrm{AC} \times r_\mathrm{eff}} =
+\frac{3.7}{0.9 \times r_\mathrm{eff}}.
+\end{equation}
+These are arithmetic estimates, not measurements of AKD1000 energy. They do not capture memory access,
+routing, control, leakage, host/device transfers or mapping, but they serve as a reproducible
+cross-architecture baseline.
+
+\subsection{Theoretical Results on GRID}
+\label{ssec:theoretical}
+Table~\ref{tab:complexity} reports parameter counts, FLOPs and ANN inference energy for our video-only model
+alongside literature systems and the conventional V baseline, accounting for all model calls required for a
+sentence-level prediction. Our model has 4.8$\times$, 38.8$\times$ and 6.8$\times$ fewer FLOPs than
+LipNet~\cite{Assael_2016}, HLR-Net~\cite{Sarhan_2021} and Wu \emph{et al.}~\cite{Wu_2024}. The conventional
+MobileNetV2--TCN baseline is nevertheless smaller and cheaper in dense arithmetic than our model, with lower
+WER, so low dense compute cost is not an advantage of NAVIR over an efficient conventional design.
+
+\begin{table}[t]
+\centering
+\caption{Model complexity and theoretical ANN inference energy on GRID. WER is unseen-speaker, except
+$^{\ddagger}$ (whole GRID corpus, no GRID fine-tuning, from AVSRBench~\cite{Jain_2026_AVSRBench}).
+$^{\dagger}$Float model with our grammar decoder. HLR-Net, Wu \emph{et al.} and Auto-AVSR complexity are our
+estimates from released code or paper specifications. The Auto-AVSR estimate includes 12 decoder steps along
+one hypothesis.}
+\label{tab:complexity}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & WER (\%) & Params & FLOPs & ANN energy \\
+\midrule
+LipNet~\cite{Assael_2016}      & 11.40 & 4.57\,M  & 10.69\,G  & 19.78\,mJ \\
+HLR-Net~\cite{Sarhan_2021}      & 9.70  & 4.91\,M  & 87.03\,G  & 161.00\,mJ \\
+Wu \emph{et al.}~\cite{Wu_2024} & 10.21 & 10.82\,M & 15.26\,G  & 28.23\,mJ \\
+Auto-AVSR (V)~\cite{Ma_2023_AutoAVSR} & 66.53$^{\ddagger}$ & 250.41\,M & 90.02\,G & 166.54\,mJ \\
+MobileNetV2--TCN (V)           & 24.27$^{\dagger}$ & 0.727\,M & 1.668\,G & 3.087\,mJ \\
+Ours (video-only)              & 37.15$^{\dagger}$ & 1.49\,M  & 2.24\,G   & 4.13\,mJ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The theoretical SNN advantage stems from the combination of spike sparsity and the AC-vs-MAC asymmetry. We
+measure the input to each synaptic stage of the float video-only model, treating the depthwise and pointwise
+stages of separable convolutions separately, and account for 75 image-encoder calls and 13 temporal-encoder and
+predictor calls per sentence. This gives an effective firing rate of 50.13\%, a theoretical gain of 8.20$\times$
+over the equivalent ANN, and a per-sentence compute energy of 503.53\,$\mu$J against 4.13\,mJ
+(Table~\ref{tab:snn_energy}). The recurrent and attention-based baselines are not directly convertible to SNN
+equivalents and are quoted as ANN comparison points only. Section~\ref{ssec:measured} shows that these estimates
+do not predict measured system energy.
+
+\begin{table}[t]
+\centering
+\caption{Theoretical SNN energy and efficiency gain.}
+\label{tab:snn_energy}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & ANN energy & SNN energy & ANN/SNN gain \\
+\midrule
+LipNet~\cite{Assael_2016}        & 19.78\,mJ   & ---          & --- \\
+HLR-Net~\cite{Sarhan_2021}        & 161.00\,mJ  & ---          & --- \\
+Wu \emph{et al.}~\cite{Wu_2024}  & 28.23\,mJ   & ---          & --- \\
+Auto-AVSR (V)~\cite{Ma_2023_AutoAVSR} & 166.54\,mJ & ---      & --- \\
+MobileNetV2--TCN (V)             & 3.087\,mJ   & ---          & --- \\
+Ours (video-only)                & 4.13\,mJ    & 503.53\,$\mu$J & 8.20$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Accuracy vs.\ Computational Cost}
+\label{ssec:pareto}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig_pareto.png}
+\caption{Video-only accuracy versus arithmetic cost on GRID. Green circles and diamonds show float WER with our
+grammar decoder for NAVIR and MobileNetV2--TCN on the unseen and overlapped splits. Blue and orange points show
+published WER as context. Bubble area denotes parameter count. The upper axis gives theoretical ANN energy at
+3.7\,pJ/MAC, not measured system energy.}
+\label{fig:pareto}
+\end{figure}
+
+Figure~\ref{fig:pareto} situates our float video-only model (37.15\% unseen, 5.76\% overlap) in the GFLOPs--WER
+plane. Our model sits well below the larger literature systems in compute, at the cost of much higher
+unseen-speaker WER. The conventional V baseline (1.668\,GFLOPs, 24.27\% and 4.92\%) dominates it on both splits
+on these dense compute estimates, which is not a comparison of SNN execution energy. Auto-AVSR is not plotted
+because its whole-corpus, out-of-domain WER has a different evaluation scope.
+
+\subsection{Recognition in the Deployed Runtimes}
+\label{ssec:runtime_accuracy}
+\input{generated/akida_wer_table.tex}
+
+Converted models must be evaluated in their own runtime, so Table~\ref{tab:akida_wer} reports WER over the complete
+test partitions on the Akida software runtime and on the AKD1000. Running every encoder on the chip keeps accuracy
+close to the QAT source: across all conditions, GRID AV differs from Keras QAT by at most 0.38 points and NAVIR AV
+by at most 0.17. To measure AKD1000 WER at this scale, each model's video features were computed once on the chip,
+since they do not depend on SNR, and combined with audio features computed on the chip for each condition. This
+matches the logits of a complete on-chip pipeline run within $2.3 \times 10^{-5}$, the level of float noise in the head,
+on 12 GRID recordings per model. On all 216 NAVIR AV recordings at $-10$\,dB it also matches, apart from one window
+that differs by 0.16 with no effect on WER. Its cause is unexplained.
+
+The software runtime is not always an exact proxy for the chip. On NAVIR the AKD1000 and software WER agree to two
+decimals. On GRID AV, however, the audio encoder on the chip differs from software on almost every window. On the
+windows we inspected, the first difference appears at layer \texttt{separable\_13}, where the chip outputs zero on
+a few of the 512 channels that are non-zero in software. The video encoder differed by one quantization step on 4 of the
+156 GRID AV windows we compared, and 51 of 51{,}636 GRID V windows produce a logit difference above $10^{-3}$. These differences are repeatable: re-measuring
+15{,}323 windows reproduced the stored chip outputs exactly. Their effect on WER is small, at most 0.17 points for
+GRID AV and 0.01 for GRID V, but it means software evaluation alone would not establish on-chip accuracy for a new
+checkpoint. We did not establish why the behaviour differs between checkpoints.
+
+\subsection{Practical Hardware Power Measurements}
+\label{ssec:measured}
+\input{generated/pi_tables.tex}
+\input{generated/pi_paced_table.tex}
+\input{generated/pi_forward_table.tex}
+
+We measured the Raspberry Pi 5 platform with a FNIRSI FNB58 USB power meter in line with its supply. Each session records 300\,s of idle power, a 30\,s settling period and 300\,s of sustained inference
+over cached neural windows from 12 recordings, after 50 warmup iterations. One inference is one neural-window invocation,
+excluding capture, preprocessing, decoding and robot work. Idle draw across sessions was about 3.8--4.1\,W with the
+AKD1000 installed, which applies to every runtime in Table~\ref{tab:pi_energy}, and 2.1--2.2\,W with the card removed,
+so the card itself draws about 1.7\,W at idle. This is consistent with the 911\,mW idle floor that Lunghi
+\emph{et al.}~\cite{Lunghi_2025} report from the AKD1000's own power monitor, since our figure is measured at the Pi's
+supply and covers the whole card, including its power conversion and PCIe interface, rather than the chip alone. Total energy is the integrated energy divided by the number of completed inferences, and incremental
+energy first subtracts the session's idle power. Each configuration has one session, so small differences are not
+meaningful.
+
+Table~\ref{tab:pi_energy} shows that the outcome depends on model and modality, and that no single runtime is best on all
+measures. Energy also does not track the theoretical estimate of Section~\ref{ssec:theoretical}.
+
+\emph{AKD1000 against the Akida software runtime.} On the NAVIR models, the AKD1000 matches the throughput of the same
+converted model on CPU (16.45 against 15.07\,it/s for V, 11.56 against 11.24\,it/s for AV) at 1.9 and 1.5 times lower total
+energy (84.8 against 158.2\,$\mu$Wh for V, 127.8 against 194.0\,$\mu$Wh for AV) and about 4.9 and 3.0 times lower incremental
+energy. On the GRID models this does not hold. The chip is 4.5 times slower for V and 2.1 times slower for AV, with 2.4 and
+1.7 times higher total energy (94.0 against 38.5\,$\mu$Wh, and 177.9 against 105.2\,$\mu$Wh), and comparable incremental energy
+(17.6 against 21.4\,$\mu$Wh, and 44.0 against 43.0\,$\mu$Wh). The GRID image encoder falls back to the CPU for
+\texttt{separable\_13} and spans three sequences (Table~\ref{tab:akida_mapping}), while the NAVIR encoders map to a single
+sequence. The cause is input geometry. Five stride-2 layers reduce the $32\times64$ GRID input to a $1\times2$ feature map
+before global average pooling, and the SDK cannot map this layer to hardware because such pooling requires at least three
+rows in the convolution output, where this one has two. The $88\times176$ NAVIR input gives a $3\times6$ map, which satisfies
+the constraint. Fragmented mappings can be costly: in a diagnostic on a NAVIR image encoder with fixed parameters, forcing a
+more fragmented mapping raised an isolated image-encoder call from 23.03 to 267.44\,ms. Slower execution raises total energy
+because whole-system idle power accrues for longer per inference. Profiling shows where this time goes. Each component is a
+separately mapped program, and the chip keeps only one programmed at a time, so every switch between components reprograms
+it, at about 7.6\,ms plus 25.5\,$\mu$s per KB of program. This holds even when components would fit together: the NAVIR V
+video encoder and head use 4 and 2 of the chip's 78 neural processors, yet alternating them takes 18.0\,ms, against 1.6\,ms
+when each is repeated. In the per-window schedule, reprogramming accounts for 55--61\% of NAVIR inference time. Combining the
+video encoder and head into a single Akida program reproduces their outputs exactly and shortens NAVIR V and GRID V inference
+by 11--12\% (61.0 to 53.8\,ms, and 70.8 to 63.2\,ms). The image encoder still needs its own program, since all three
+components exceed 78 neural processors. The three-sequence GRID image encoder also reprograms within every call: processing
+a sentence's windows in one call lowers it from 44.4 to 13.1\,ms per window, so this reprogramming costs about 31 of the 68\,ms of
+a GRID V inference.
+
+\emph{AKD1000 against optimised CPU execution.} TFLite INT8 exports of the same NC models use far less energy on the Pi
+CPU: 24 and 30 times less total energy than the AKD1000 for GRID V and AV, and 6.1 and 8.5 times less for NAVIR V and AV, at
+much higher throughput (183.58 against 16.45\,it/s for NAVIR V). Their WER is mostly close, though these are exports of the
+float models rather than of the QAT checkpoints (37.62\% against 35.01\% for GRID V, 13.31\% against 13.92\% for GRID AV). The
+NC TFLite exports also use less energy than the conventional MobileNet exports, which have lower WER on video-only GRID
+(24.37\%). The AKD1000 uses less total energy than the MobileNet exports only on NAVIR (84.8 against 136.3\,$\mu$Wh for V, and
+127.8 against 146.3\,$\mu$Wh for AV), where those exports retain somewhat lower WER (0.69\% against 1.13\%, and 0.26\% against
+0.78\%).
+
+\emph{Chip-only forward energy.} The whole-system figures above include the host's work in driving the chip and every
+reprogramming between components. To approximate the energy of the chip's own computation, we measured each on-chip
+component separately, repeating its per-window call for 300\,s so that the chip is never reprogrammed, against the usual
+idle baseline with the card installed. The energy above idle per call is an upper bound on the chip's share. We subtract the
+host's share, charging the benchmark process's CPU time during the session at 1.85--2.04\,W, the power above idle of one
+busy core in the single-thread NC TFLite sessions, and sum the components of each model (Table~\ref{tab:pi_forward}). The host
+was busy for 43--60\% of every call, even for the video encoder and head, which take under 1.1\,ms. Compared with the
+incremental energy of TFLite INT8 on the CPU, the chip's computation uses about 13--22\% less energy for NAVIR V and 26--36\% less for
+NAVIR AV, whose predictor head runs on the CPU and is not included. On GRID it uses 1.8--2.3 times more for V and a
+comparable amount for AV, since these figures retain the image encoder's software layer and in-call reprogramming. Against
+the converted model on the Akida software runtime, the chip's computation uses 4--18 times less energy. The image encoder
+accounts for 67--99\% of the chip estimate. These figures are approximate and assume that host time spent driving the chip
+costs as much as computation. They indicate that, on the NAVIR models, the chip's computation is competitive with optimised
+CPU execution, and that the system-level gap comes from host overhead, reprogramming and the card's idle draw.
+
+\emph{Batching and fixed-rate operation.} We also measured the models under conditions closer to their practical use. The
+demonstration records a whole command before decoding it, so all windows of a sentence can be processed in one call per
+component. This reproduces the video-only logits exactly and the AV logits within $2.3 \times 10^{-5}$. It lowers AKD1000 total energy
+per inference 2.1--5.5 times, to 39.8 and 46.8\,$\mu$Wh for NAVIR V and AV and 23.4 and 32.6\,$\mu$Wh for GRID V and AV,
+although the NC TFLite exports remain 2.9--6.0 times more efficient. In live use, both datasets produce a new window every 0.2\,s,
+so we also paced inference at 5 windows per second, the rate at which idle power dominates (Table~\ref{tab:pi_paced}). With the
+card installed for every runtime, the AKD1000 system, in its better scheduling for each model, draws 7--18\% more power than NC
+TFLite and 19--21\% less than MobileNet on NAVIR. Sentence batching does not help at this rate, because its bursts keep the
+Pi's CPU at its highest frequency for every runtime. Removing the card lowers the CPU runtimes by about 1.7\,W, after which
+they draw 46--51\% (NC) and 14--43\% (MobileNet) less power than the AKD1000 system.
+
+These measurements do not support a general system-level energy advantage for the AKD1000 in this application. The chip's
+advantage over the Akida software runtime is real but specific to the NAVIR mappings, optimised conventional CPU execution is
+the more efficient option on this platform for every NC model we measured, and at the task's window rate the card's idle draw
+outweighs the chip's inference savings. The chip's own computation is nevertheless estimated to use less energy than
+TFLite on the NAVIR models, so lower host overhead and fewer reprogramming steps would narrow the gap. Measuring only the neural stage also excludes host
+workload, so complete application energy requires further measurement. For GRID, which produces 13 windows over a 3\,s
+sentence, the 8.22\,it/s of the slowest AV deployment exceeds the required window rate of the neural stage.
+
+\section{Demonstration System}
+\label{sec:demo}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig_demo_system.png}
+\caption{NAVIR demonstration system. An OBSBOT Meet SE webcam supplies frame and audio capture. A Raspberry Pi 5 with an
+M.2 HAT hosts the BrainChip AKD1000 co-processor. A uFactory xArm 6 robotic arm executes the recognised commands.}
+\label{fig:demo_system}
+\end{figure}
+
+The demo system, shown in Figure~\ref{fig:demo_system}, is built around a 16\,GB Raspberry Pi 5 chosen for its balance of
+processing capability, compact form factor and peripheral-stack compatibility. An M.2 HAT exposes a PCIe-backed M.2 slot
+through which the AKD1000 M.2 card is connected directly to the host, without an external workstation. Visual input comes
+from an OBSBOT Meet SE webcam at full HD, the same model used during NAVIR-corpus collection, ensuring identical lens optics,
+colour response and field of view at deployment time. Recording start and stop is driven by a standard USB keyboard. A uFactory
+xArm 6 robotic arm is connected directly to the Pi, closing the loop from voice command to physical action. The host captures
+video and audio, detects and crops the mouth region, computes audio features, and orchestrates neural inference. Decoding,
+semantic parsing and command dispatch also execute on the host. The system is self-contained and uses embedded hardware augmented
+by the AKD1000, rather than an accelerator-only perception stack. 
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+The main contribution of this work is deployment-oriented: it shows that a multimodal recognition pipeline can be factorised to
+fit the AKD1000 while keeping on-chip accuracy close to its QAT source, and it measures what that deployment costs. It does not
+introduce a new AVSR method, and its components are established.
+
+The system has several limitations. First, the NC model is less accurate than strong lip-reading systems and, in several
+conditions, than the conventional baseline, particularly for video and new speakers. Second, the NAVIR corpus has six speakers
+and 1{,}098 recordings, is private, and was not recorded in a realistic noisy robot-interaction scenario with independent users.
+Its speaker-disjoint results show large between-speaker variation, and the overlap results cannot establish robustness to new
+users, accents or recording conditions. Noise was added synthetically rather than recorded in place. Third, the system targets
+narrow-domain tasks with a limited command set, which its grammar-constrained decoding exploits, rather than general in-the-wild
+speech recognition. Fourth, we compared CPU execution on the Pi with the AKD1000, but not mobile GPU or Jetson-class accelerators,
+which could further change the practical trade-off. Finally, AV deployment keeps its predictor on the CPU, and the deployed pipeline runs preprocessing, landmark
+extraction and decoding on the host.
+
+Several directions extend this work. Since reprogramming dominates AKD1000 latency, merging components into fewer programs,
+as we did for the video encoder and head, and batching windows in the deployed pipeline would shorten inference, and powering the card down between
+commands would address its idle draw, which dominates at real-time rates. The AKD1500, which promises lower static power and
+supports more complex topologies, may relax some constraints. An input geometry that keeps at least three rows before global average pooling would allow the GRID
+image encoder to run entirely on the chip, at the cost of retraining and possibly more computation. Although we use a voice-command
+corpus and industrial sound augmentation, evaluation in more realistic operator settings is needed before any claim of industrial
+readiness. The
+AKD1000's on-chip edge-learning capability~\cite{Lutes_2024,Bratman_2023} suggests a route to user personalisation, which may be
+valuable given the speaker variation we observed.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We have presented a host-assisted AVSR implementation whose encoders run on the BrainChip AKD1000, integrating established
+convolutional encoders, CTC training, quantization and fixed-grammar decoding within the chip's constraints. On GRID, the quantized
+fusion model reaches 14.0\% WER at $-10$\,dB SNR on unseen speakers and 3.5\% on overlapped speakers, improving on audio-only models at
+low SNR, and on-chip evaluation over the full test partition gives 13.9\%. On a six-speaker command corpus it reaches 0.8\% WER on
+speakers included in training, while a float model averages 31.7\% across held-out speakers, which identifies new users as the main
+remaining challenge. A conventional baseline is more accurate in several conditions. Measured on
+a Raspberry Pi 5, the AKD1000 uses 1.5--1.9 times less total energy than the Akida software runtime on the command-corpus models and
+1.7--2.4 times more on the GRID models, while optimised TFLite execution on the CPU uses the least whole-system energy in every NC case.
+The chip's own computation, however, is estimated to use 13--36\% less energy than TFLite on the command-corpus models. Most
+of the chip's latency comes from reprogramming it between components, and at the task's window rate the card's 1.7\,W idle draw keeps
+the accelerated system above CPU-only execution. The
+contribution is therefore a constrained integration and deployment case study, with mapping-dependent costs, which shows both where
+the accelerator is useful and where conventional execution remains preferable.
+
+\appendices
+\section{AKD1000 Component Mapping}
+\label{app:mapping}
+
+\input{generated/akida_mapping_table.tex}
+
+Table~\ref{tab:akida_mapping} reports how each converted component maps to the chip in the measured sessions. According to the SDK
+documentation, hardware sequences execute on the device, software sequences on the CPU, and multiple hardware sequences are
+chain-loaded~\cite{brainchip_akida_2182_mapping}. The GRID image encoders split into three sequences around \texttt{separable\_13}, which runs on the
+CPU, whereas the NAVIR image encoders and all audio encoders run as a single hardware sequence. Components in a chain also require
+switching between programs on the device, which is a further cost that sequence counts do not capture. Section~\ref{ssec:measured} explains the
+difference between the GRID and NAVIR image encoders.
+
+\section{CPU Runtime Details}
+\label{app:runtimes}
+
+\input{generated/pi_thread_tables.tex}
+\input{generated/export_table.tex}
+
+Table~\ref{tab:pi_threads} compares CPU runtimes with one and four threads, including ShuffleNetV2 as an alternative conventional
+visual backbone, which has higher WER than MobileNetV2 on GRID with no clear efficiency benefit. Moving from one to four threads
+raises throughput in all cases except MobileNet V INT8 and ShuffleNet V INT8 on GRID. It reduces total energy for TFLite NC models (for GRID AV INT8, from 10.1 to 5.9\,$\mu$Wh), but
+raises it for Keras QAT (from 114.1 to 122.1\,$\mu$Wh), so the four-thread setting of Table~\ref{tab:pi_energy} is a
+throughput-oriented choice rather than an energy optimum. Table~\ref{tab:exports} reports the accuracy of each export. INT8 exports
+stay within 0.1 points of FP32 for NC AV on GRID, but lose 1.66 points for NC A and 1.47 points for MobileNet AV.
+
+\section{Module Layer Composition}
+\label{app:layers}
+
+This appendix details the layer composition of every module in the NAVIR pipeline. The image encoder
+and the spectrogram encoder reuse the AkidaNet backbone with the dense classification head removed,
+so we describe them by reference. The temporal-video encoder and the predictor head are
+NAVIR-specific and are detailed in full.
+
+\subsection{Image Encoder and Spectrogram Encoder (AkidaNet Backbone)}
+\label{app:akidanet}
+
+Both the image and the spectrogram encoders are instances of the standard AkidaNet ImageNet model,
+instantiated through \texttt{akida\_models.akidanet\_imagenet} with one channel input. AkidaNet is a
+MobileNet-style CNN designed to be fully compatible with the AKD1000 hardware. The backbone consists
+of an input rescaling layer, four full convolution blocks (\texttt{conv\_0}--\texttt{conv\_3}, with
+strided convolutions at \texttt{conv\_0} and \texttt{conv\_2}), ten separable convolution blocks
+(\texttt{separable\_4}--\texttt{separable\_13}, with strided convolutions at \texttt{separable\_4},
+\texttt{separable\_6} and \texttt{separable\_12}), and a global average pooling at the output of
+\texttt{separable\_13}. Each conv or separable block is conv $\rightarrow$ batch normalisation
+$\rightarrow$ ReLU. Filter counts double through the network, from 32 at \texttt{conv\_0} up to 1024
+at \texttt{separable\_12} and \texttt{separable\_13}, scaled uniformly by the width multiplier
+$\alpha$.
+
+In our pipeline the standard AkidaNet classification head (the dropout and 1000-way dense
+classifier) is removed and replaced with a single dense projection followed by a ReLU bounded at
+6.0, sized to the desired embedding dimension. We use 128-dimensional per-frame embeddings for the
+image encoder, and 512-dimensional per-clip embeddings for the spectrogram encoder. On GRID we use
+$\alpha = 0.50$ for both encoders. On NAVIR we use $\alpha = 0.25$. Input shapes are
+$32 \times 64 \times 1$ (image, GRID), $88 \times 176 \times 1$ (image, NAVIR) and
+$112 \times 112 \times 1$ (spectrogram, both datasets). For full architectural details we
+refer the reader to the original AkidaNet specification distributed with the BrainChip MetaTF
+SDK~\cite{noauthor_overview_nodate}.
+
+\subsection{Temporal-Video Encoder}
+\label{app:videoenc}
+
+The temporal-video encoder takes the stacked per-frame image embeddings as a 4D tensor of shape $(T,
+1, F)$, where $T$ is the video window size and $F = 128$ is the per-frame embedding dimension
+produced by the image encoder. The width axis of size 1 lets the AKD1000's 2D convolution primitive
+operate as an effective 1D temporal convolution. Table~\ref{tab:videoenc} lists every layer.
+
+\begin{table}[t]
+\centering
+\caption{Temporal-video encoder layers. Filter counts use the width multiplier $\alpha$ (1.0 on
+GRID, 0.5 on NAVIR). The output dimension $D$ is 256 on GRID and 128 on NAVIR. On NAVIR, conv blocks
+are conv $\rightarrow$ batch normalisation $\rightarrow$ ReLU. On GRID, batch normalisation is
+omitted, leaving conv $\rightarrow$ ReLU.}
+\label{tab:videoenc}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Layer & Kernel & Filters & Output \\
+\midrule
+Input              & ---     & ---       & $(T,1,128)$ \\
+Rescaling          & ---     & ---       & $(T,1,128)$ \\
+\texttt{video\_conv\_0} (block) & $3\!\times\!3$ & $\lfloor 64\alpha\rfloor$  & $(T,1,\lfloor 64\alpha\rfloor)$ \\
+\texttt{video\_conv\_1} (block) & $3\!\times\!3$ & $\lfloor 96\alpha\rfloor$  & $(T,1,\lfloor 96\alpha\rfloor)$ \\
+\texttt{video\_conv\_2} (block) & $3\!\times\!3$ & $\lfloor 128\alpha\rfloor$ & $(T,1,\lfloor 128\alpha\rfloor)$ \\
+Global avg.\ pool   & ---     & ---       & $(1,1,\lfloor 128\alpha\rfloor)$ \\
+Dropout (0.03)      & ---     & ---       & $(1,1,\lfloor 128\alpha\rfloor)$ \\
+\texttt{video\_dense} & ---  & $D$         & $(D)$ \\
+Batch norm.\ + ReLU & ---     & ---       & $(D)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All conv layers use \texttt{padding='same'} and stride 1, so the temporal axis is preserved through
+the convolution stack. Global average pooling collapses the temporal axis to produce a single
+video-clip embedding, which is projected to $D$ dimensions by a final dense layer with batch
+normalisation and bounded ReLU. The same $\ell_2$ weight decay used in AkidaNet is applied
+throughout.
+
+\subsection{Predictor Head}
+\label{app:head}
+
+The predictor head is a small multilayer perceptron that consumes the concatenated $(D_v +
+D_s)$-dimensional fused embedding and emits per-clip token logits of dimension $V$ (the vocabulary
+size, including the CTC blank symbol). The depth of the head differs between the two datasets,
+reflecting the different complexity of their decoding tasks.
+
+On GRID the input is a vector of dimension $D_v + D_s = 256 + 512 = 768$. The head has two hidden
+layers:
+
+\begin{enumerate}
+\item Dense layer with 512 units, followed by ReLU bounded at 6.0.
+\item Dense layer with 256 units, followed by ReLU bounded at 6.0.
+\item Dense layer with $V$ units, no activation. The output is the raw logit vector consumed by the
+CTC loss during training and by the constrained beam-search decoder at inference time.
+\end{enumerate}
+
+On NAVIR the input is a vector of dimension $D_v + D_s = 128 + 512 = 640$. The head uses a single
+hidden layer:
+
+\begin{enumerate}
+\item Dense layer with 256 units, followed by ReLU bounded at 6.0.
+\item Dense layer with $V$ units, no activation.
+\end{enumerate}
+
+For modality-specific configurations the absent stream is omitted from the input. The head is
+quantized to 4-bit weights and activations alongside the upstream encoders, and is fine-tuned
+jointly with them during the QAT phase.
+
+\printbibliography
+
+\begin{IEEEbiographynophoto}{Leonidas Delimpasis} 
+received the five-year (M.Eng. equivalent) degree in Electrical and Computer Engineering from the
+National Technical University of Athens, Greece, in 2025, where his diploma thesis focused on
+Neuro-Symbolic AI for Visual Question Answering. He has contributed to several European research
+projects in the areas of machine learning and computer vision. He was an ML Researcher at Tech Hive
+Labs. He is currently a Machine Learning Engineer at Plaixus and serves under the Hellenic National
+Defence General Staff, Athens, Greece. His research interests include interpretable machine
+learning, end-to-end development and deployment of AI systems, and AI applications in medical,
+industrial, and security domains.
+\end{IEEEbiographynophoto}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{photos/panagiota_moraiti.jpg}}]{Panagiota Moraiti} 
+received the five-year (M.Eng. equivalent) degree in Electrical and Computer Engineering from the
+Democritus University of Thrace, in 2024. Her diploma thesis focused on Continual Test-Time
+Adaptation in the field of autonomous driving. She is currently a Computer Vision Engineer at Tech
+Hive Labs, where she is involved in the development of AI-driven vision systems and robotic
+solutions. She has contributed to both research and industrial projects. Her research interests
+include computer vision, deep learning and robotics. She has co-authored publications in the areas
+of Domain Adaptation, Continual Learning, and Automated Quality Control.
+\end{IEEEbiography}
+
+
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1in,clip,keepaspectratio]{photos/antonis_porichis.jpeg}}]{Antonis Porichis} 
+received the Diploma degree in Electrical and Computer Engineering from the National Technical
+University of Athens, Greece, in 2012, and the Ph.D. degree in Robotics and Artificial Intelligence
+from the University of Essex, U.K., in 2024. He is currently a Research Officer with the University
+of Essex. He has also held leadership roles in industry as well as research and development in
+data-efficient machine learning and AI-driven product innovation. Earlier in his career, he held
+technical leadership positions in robotics, Internet-of-Things systems, and intelligent software
+engineering. His research interests include machine learning, computer vision, robotic manipulation,
+and data-efficient learning methods, with a particular focus on imitation learning and real-world
+robotic applications. He has co-authored several publications in these areas, including work on
+robotic harvesting and learning from demonstration, published in venues such as Robotics and IEEE
+conferences.
+\end{IEEEbiography}
+
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{photos/panos_chatzakos.jpeg}}]{Panos Chatzakos} 
+received the Diploma, M.Sc., and Ph.D. degrees in Mechanical Engineering from the National Technical
+University of Athens, Greece. He is currently the Director of the Essex Artificial Intelligence
+Innovation Centre at the University of Essex, U.K., a joint initiative with TWI Ltd., where he leads
+research and technology transfer activities in artificial intelligence and robotics. He has
+extensive experience in both academia and industry, having established and led technology
+organizations and innovation initiatives across Europe, including senior leadership roles at TWI and
+as Executive Chairman of Tech Hive Labs. He has successfully managed and delivered numerous
+large-scale research and innovation projects, collaborating with industrial partners, SMEs, and
+academic institutions, and has led multidisciplinary teams developing AI-driven and robotic systems
+for real-world applications. His work spans data science, robotics, and intelligent systems
+integration, with a strong focus on translating research into commercially viable technologies. Dr.
+Chatzakos has authored and co-authored several scientific publications and has received multiple
+international awards for his contributions to robotics and applied research, including distinctions
+in industrial robotics and advanced manufacturing.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{photos/mike_karamousadakis.jpeg}}]{Michalis Karamousadakis} 
+received the five-year (M.Sc. equivalent) degree in Electrical and Computer Engineering from the
+National Technical University of Athens, Greece, in 2019, and the M.Sc. degree in Rehabilitation
+Engineering from the National and Kapodistrian University of Athens, Greece, in 2023. He has been
+involved in the development of AI-driven systems and edge computing solutions. He has also held
+software engineering and research roles, contributing to the design and implementation of
+intelligent systems and cyber-physical applications. His research interests include artificial
+intelligence, machine learning, edge computing, DevOps/MLOps, and robotics, with a focus on
+deploying scalable and efficient AI systems in real-world environments. He has co-authored several
+publications in these areas, including works on edge AI systems, cyber-physical security, and
+data-driven intelligent platforms.
+\end{IEEEbiography}
+
+\EOD
+
+\end{document}

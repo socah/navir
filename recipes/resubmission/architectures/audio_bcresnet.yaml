@@ -1,0 +1,7 @@
+# BC-ResNet-2 (base_c = 8 * tau), ported to Keras for native Pi TFLite.
+# Two SSN bands divide the unchanged 112 -> 56 -> 28 -> 14 mel dimensions.
+model:
+  audio_backbone: bcresnet
+  audio_base_channels: 16
+  audio_subspectral_groups: 2
+  audio_output_dim: 128

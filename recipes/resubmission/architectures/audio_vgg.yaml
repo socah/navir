@@ -1,0 +1,16 @@
+# Original AkidaNet's 14 block widths/strides, replacing separable layers with
+# full 3x3 convolutions and regular ReLU throughout, including the projection
+# and prediction head. Retain v1's final pooling-before-BN placement.
+model:
+  audio_backbone: vgg
+  audio_width_mult: 0.5
+  audio_output_dim: 512
+  audio_l2: 0.00004
+  input_scale: 256.0
+  predictor_hidden_sizes: [512, 256]
+training_params:
+  epochs: 30
+  optimizer: adam
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  lr_schedule: plateau

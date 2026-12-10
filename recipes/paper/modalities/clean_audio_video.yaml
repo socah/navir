@@ -1,0 +1,5 @@
+data_params:
+  use_video: true
+  use_audio: true
+  noise_aug_ratio: 0.0
+  urbansound_test_fold: null

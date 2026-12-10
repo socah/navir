@@ -1,0 +1,109 @@
+{
+ "reprogramming_fit": {
+  "components": 10,
+  "intercept_ms": 7.6,
+  "slope_us_per_kb": 25.45,
+  "r": 0.979,
+  "note": "Reprogramming time = time in pipeline - time repeated without switching; single-sequence components."
+ },
+ "models": {
+  "paper_grid_unseen_e100_noisy_audio_video_qat_s42_snr-10_components": {
+   "pipeline_ms": 121.085,
+   "switching_share_single_sequence": 0.391,
+   "repeat_ms": {
+    "image": 42.679,
+    "video": 0.797,
+    "spec": 10.975
+   },
+   "multi_sequence_image_encoder_ms": 42.679,
+   "batched_image_encoder_ms_per_window": 13.151,
+   "batching": {
+    "identical_recordings": 0,
+    "recordings": 12,
+    "max_abs_diff": 2.288818359375e-05,
+    "per_window_ms_per_window": 121.405,
+    "batched_ms_per_window": 21.718
+   }
+  },
+  "paper_grid_unseen_e100_video_qat_s42_clean_components": {
+   "pipeline_ms": 68.016,
+   "switching_share_single_sequence": 0.338,
+   "repeat_ms": {
+    "image": 44.428,
+    "video": 0.938,
+    "head": 1.093
+   },
+   "multi_sequence_image_encoder_ms": 44.428,
+   "batched_image_encoder_ms_per_window": 13.064,
+   "batching": {
+    "identical_recordings": 12,
+    "recordings": 12,
+    "max_abs_diff": 0.0,
+    "per_window_ms_per_window": 70.787,
+    "batched_ms_per_window": 15.688
+   },
+   "coresidence": {
+    "video_repeat_ms": 0.867,
+    "head_repeat_ms": 1.028,
+    "alternating_ms": 24.857
+   },
+   "merged_video_head": {
+    "sequences": 1,
+    "windows": 156,
+    "identical_windows": 156,
+    "max_abs_diff": 0.0,
+    "pipeline_separate_ms": 70.833,
+    "pipeline_merged_ms": 63.155
+   }
+  },
+  "paper_navir_noisy_audio_video_qat_s42_snr-10_components__real_units_v1__20261102T164301Z_645dd4fa": {
+   "pipeline_ms": 86.304,
+   "switching_share_single_sequence": 0.555,
+   "repeat_ms": {
+    "image": 23.407,
+    "video": 0.911,
+    "spec": 5.003
+   },
+   "multi_sequence_image_encoder_ms": null,
+   "batched_image_encoder_ms_per_window": 19.927,
+   "batching": {
+    "identical_recordings": 0,
+    "recordings": 12,
+    "max_abs_diff": 1.1444091796875e-05,
+    "per_window_ms_per_window": 86.363,
+    "batched_ms_per_window": 29.206
+   }
+  },
+  "paper_navir_video_qat_s42_clean_components__real_units_v1__20261102T164301Z_645dd4fa": {
+   "pipeline_ms": 59.642,
+   "switching_share_single_sequence": 0.611,
+   "repeat_ms": {
+    "image": 21.528,
+    "video": 0.963,
+    "head": 0.626
+   },
+   "multi_sequence_image_encoder_ms": null,
+   "batched_image_encoder_ms_per_window": 18.71,
+   "batching": {
+    "identical_recordings": 12,
+    "recordings": 12,
+    "max_abs_diff": 0.0,
+    "per_window_ms_per_window": 60.128,
+    "batched_ms_per_window": 23.924
+   },
+   "coresidence": {
+    "video_repeat_ms": 0.964,
+    "head_repeat_ms": 0.626,
+    "alternating_ms": 18.019
+   },
+   "merged_video_head": {
+    "sequences": 1,
+    "windows": 95,
+    "identical_windows": 95,
+    "max_abs_diff": 0.0,
+    "pipeline_separate_ms": 60.971,
+    "pipeline_merged_ms": 53.799
+   }
+  }
+ }
+}

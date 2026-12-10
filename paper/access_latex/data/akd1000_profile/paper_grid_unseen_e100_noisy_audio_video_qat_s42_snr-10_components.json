@@ -1,0 +1,47 @@
+{
+ "bundle": "paper_grid_unseen_e100_noisy_audio_video_qat_s42_snr-10_components",
+ "akida_version": "2.18.2",
+ "neural_processors": 78,
+ "head_on_chip": false,
+ "per_window": {
+  "pipeline_ms": 121.085,
+  "components": {
+   "image": {
+    "in_pipeline_ms": 43.072,
+    "repeat_ms": 42.679,
+    "sequences": 3,
+    "program_bytes": [
+     608480,
+     0,
+     51928
+    ]
+   },
+   "video": {
+    "in_pipeline_ms": 12.422,
+    "repeat_ms": 0.797,
+    "sequences": 1,
+    "program_bytes": [
+     196560
+    ]
+   },
+   "spec": {
+    "in_pipeline_ms": 46.739,
+    "repeat_ms": 10.975,
+    "sequences": 1,
+    "program_bytes": [
+     1191584
+    ]
+   }
+  }
+ },
+ "batching": {
+  "recordings": 12,
+  "windows": 156,
+  "identical_recordings": 0,
+  "max_abs_diff": 2.288818359375e-05,
+  "per_window_ms_per_window": 121.405,
+  "batched_ms_per_window": 21.718,
+  "note": "Times are medians over recordings divided by the mean window count.",
+  "image_encoder_ms_per_window": 13.151
+ }
+}

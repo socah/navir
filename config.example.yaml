@@ -1,0 +1,25 @@
+# Paths may be absolute or relative to this configuration file.
+data_path: ..
+test_model_path: artifacts/models/navir
+lip_detector_folder: tmp
+GRID_possible_sentences_file: GRID_dataset/parsed_command_words_GRID.txt
+NAVIR_possible_sentences_file: NAVIR_dataset/parsed_command_words_NAVIR.txt
+
+# Optional live-demo fallbacks. Command-line values take precedence.
+obsbot_camera_id: 0
+obsbot_mic_id: 0
+execution_mode: cpu
+cpu_backend: legacy
+
+# NAVIR paper preprocessing defaults.
+video_window_size: 18
+video_frame_overlap: 12
+tail_pad_video: true
+audio_window_size: 60
+logmel_params:
+  sr: 32000
+  n_fft: 1024
+  hop_length: 320
+  n_mels: 112
+  fmin: 20
+  fmax: 16000

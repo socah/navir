@@ -1,0 +1,67 @@
+# Canonical base for the paper's GRID overlapped-speaker, disjoint-sentence experiments.
+experiment_name: paper/grid_overlap
+logs_path: ${oc.env:EXPERIMENT_LOGS,artifacts/logs}
+
+data_params:
+  zarr_data_path: ${oc.env:GRID_ZARR,data/GRID_data.zarr}
+  grid_data_path: ${oc.env:GRID_RAW,data/GRID}
+  idxs_path: ${oc.env:GRID_INDEX,artifacts/indexes/grid_sentence.pkl}
+  batch_size: 16
+  split_factor: sentence
+  split_ratios: [80, 20]
+  seed: 42
+  use_video: true
+  use_audio: true
+  concat_modalities: false
+  video_key: lips_mediapipe
+  audio_key: null
+  video_window_size: 15
+  video_frame_overlap: 10
+  audio_window_size: 60
+  audio_window_count_policy: video_length
+  audio_window_reference_size: null
+  logmel_params:
+    sr: 50000
+    n_fft: 2048
+    hop_length: 512
+    n_mels: 112
+    fmin: 20
+    fmax: 25000
+  urbansound_test_fold: 1
+  noise_aug_ratio: 0.8
+  audio_snr_db: [-15, -10, -5, 0]
+  horizontal_flip_prob: 0.5
+  temporal_jitter_prob: 0.05
+  num_parallel_calls: 8
+  prefetch_buffer_size: 8
+  saving_modes: [best 3, every 10, last 1]
+
+model:
+  _target_: models.modular_model.ModularModel
+  module_params:
+    bw_compat_override: 128
+    image_enc:
+      _target_: akida_models.akidanet_imagenet
+      input_shape: [32, 64, 1]
+      classes: 1000
+      input_scaling: [256, 0]
+      alpha: 0.5
+    spec_enc:
+      _target_: akida_models.akidanet_imagenet
+      input_shape: [112, 112, 1]
+      classes: 1000
+      input_scaling: [256, 0]
+      alpha: 0.5
+    video_enc:
+      type: cnn
+      cnn:
+        _target_: models.custom_cnn_models.custom_video_encoder
+        out_dim: 256
+        add_batchnorm: false
+        alpha: 1.0
+    predictor_head:
+      hidden_sizes: [512, 256]
+      activation_max_value: 6.0
+
+training_params:
+  epochs: 100

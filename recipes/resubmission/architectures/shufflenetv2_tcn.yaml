@@ -1,0 +1,4 @@
+# Merge after grid_unseen_shufflenetv2_dstcn.yaml for the standard-TCN ablation.
+experiment_name: resubmission/grid_unseen_shufflenetv2_05_tcn
+model:
+  temporal_type: tcn

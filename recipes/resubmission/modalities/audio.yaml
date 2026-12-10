@@ -1,0 +1,6 @@
+data_params:
+  use_video: false
+  use_audio: true
+model:
+  use_video: false
+  use_audio: true

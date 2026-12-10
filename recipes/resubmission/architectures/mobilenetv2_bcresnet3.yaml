@@ -1,0 +1,8 @@
+# Primary refreshed conventional AV competitor: train the complete graph.
+model:
+  visual_backbone: mobilenet_v2
+  audio_backbone: bcresnet
+  audio_base_channels: 24
+  audio_subspectral_groups: 2
+  audio_output_dim: 128
+  fusion: concat

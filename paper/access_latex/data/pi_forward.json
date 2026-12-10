@@ -1,0 +1,193 @@
+{
+ "host_core_watts": [
+  1.848,
+  2.037
+ ],
+ "models": {
+  "navir_v": {
+   "ms_per_window": 24.563,
+   "upper_mwh_per_window": 0.01333,
+   "chip_mwh_per_window": [
+    0.00616,
+    0.00683
+   ],
+   "components": {
+    "image": {
+     "ms_per_call": 22.981,
+     "host_busy_fraction": 0.51,
+     "idle_w": 3.8384,
+     "active_w": 5.8339,
+     "upper_mj": 45.859,
+     "chip_mj": [
+      21.961,
+      24.178
+     ],
+     "session": "paper_navir_video_qat_s42_clean_components__real_units_v1__20261102T164301Z_645dd4fa__akida__window__t4__r1__0f902df1.meter.json"
+    },
+    "video": {
+     "ms_per_call": 0.946,
+     "host_busy_fraction": 0.588,
+     "idle_w": 3.8256,
+     "active_w": 5.1725,
+     "upper_mj": 1.274,
+     "chip_mj": [
+      0.142,
+      0.247
+     ],
+     "session": "paper_navir_video_qat_s42_clean_components__real_units_v1__20261102T164301Z_645dd4fa__akida__window__t4__r1__1a91ba28.meter.json"
+    },
+    "head": {
+     "ms_per_call": 0.636,
+     "host_busy_fraction": 0.599,
+     "idle_w": 3.8659,
+     "active_w": 5.2093,
+     "upper_mj": 0.854,
+     "chip_mj": [
+      0.079,
+      0.15
+     ],
+     "session": "paper_navir_video_qat_s42_clean_components__real_units_v1__20261102T164301Z_645dd4fa__akida__window__t4__r1__68200a42.meter.json"
+    }
+   }
+  },
+  "navir_av": {
+   "ms_per_window": 30.181,
+   "upper_mwh_per_window": 0.01436,
+   "chip_mwh_per_window": [
+    0.00544,
+    0.00627
+   ],
+   "components": {
+    "spec": {
+     "ms_per_call": 4.869,
+     "host_busy_fraction": 0.516,
+     "idle_w": 3.8882,
+     "active_w": 5.2343,
+     "upper_mj": 6.555,
+     "chip_mj": [
+      1.437,
+      1.912
+     ],
+     "session": "paper_navir_noisy_audio_video_qat_s42_snr-10_components__real_units_v1__20261102T164301Z_645dd4fa__akida__window__t4__r1__96806a8b.meter.json"
+    },
+    "image": {
+     "ms_per_call": 24.365,
+     "host_busy_fraction": 0.521,
+     "idle_w": 3.9042,
+     "active_w": 5.707,
+     "upper_mj": 43.924,
+     "chip_mj": [
+      18.053,
+      20.453
+     ],
+     "session": "paper_navir_noisy_audio_video_qat_s42_snr-10_components__real_units_v1__20261102T164301Z_645dd4fa__akida__window__t4__r1__a5a186e8.meter.json"
+    },
+    "video": {
+     "ms_per_call": 0.947,
+     "host_busy_fraction": 0.583,
+     "idle_w": 3.9238,
+     "active_w": 5.2104,
+     "upper_mj": 1.219,
+     "chip_mj": [
+      0.094,
+      0.198
+     ],
+     "session": "paper_navir_noisy_audio_video_qat_s42_snr-10_components__real_units_v1__20261102T164301Z_645dd4fa__akida__window__t4__r1__fcf30d10.meter.json"
+    }
+   }
+  },
+  "grid_v": {
+   "ms_per_window": 44.296,
+   "upper_mwh_per_window": 0.01508,
+   "chip_mwh_per_window": [
+    0.00408,
+    0.0051
+   ],
+   "components": {
+    "video": {
+     "ms_per_call": 0.865,
+     "host_busy_fraction": 0.598,
+     "idle_w": 3.8745,
+     "active_w": 5.2352,
+     "upper_mj": 1.177,
+     "chip_mj": [
+      0.123,
+      0.22
+     ],
+     "session": "paper_grid_unseen_e100_video_qat_s42_clean_components__akida__window__t4__r1__4a85d4fd.meter.json"
+    },
+    "image": {
+     "ms_per_call": 42.403,
+     "host_busy_fraction": 0.432,
+     "idle_w": 3.8866,
+     "active_w": 5.106,
+     "upper_mj": 51.709,
+     "chip_mj": [
+      14.385,
+      17.848
+     ],
+     "session": "paper_grid_unseen_e100_video_qat_s42_clean_components__akida__window__t4__r1__6d24a56d.meter.json"
+    },
+    "head": {
+     "ms_per_call": 1.028,
+     "host_busy_fraction": 0.569,
+     "idle_w": 3.869,
+     "active_w": 5.2167,
+     "upper_mj": 1.385,
+     "chip_mj": [
+      0.194,
+      0.305
+     ],
+     "session": "paper_grid_unseen_e100_video_qat_s42_clean_components__akida__window__t4__r1__b544ba0a.meter.json"
+    }
+   }
+  },
+  "grid_av": {
+   "ms_per_window": 54.754,
+   "upper_mwh_per_window": 0.01708,
+   "chip_mwh_per_window": [
+    0.00294,
+    0.00425
+   ],
+   "components": {
+    "image": {
+     "ms_per_call": 43.166,
+     "host_busy_fraction": 0.44,
+     "idle_w": 3.8798,
+     "active_w": 4.9386,
+     "upper_mj": 45.706,
+     "chip_mj": [
+      7.047,
+      10.634
+     ],
+     "session": "paper_grid_unseen_e100_noisy_audio_video_qat_s42_snr-10_components__akida__window__t4__r1__392fecd7.meter.json"
+    },
+    "spec": {
+     "ms_per_call": 10.769,
+     "host_busy_fraction": 0.514,
+     "idle_w": 3.8772,
+     "active_w": 5.2402,
+     "upper_mj": 14.678,
+     "chip_mj": [
+      3.412,
+      4.457
+     ],
+     "session": "paper_grid_unseen_e100_noisy_audio_video_qat_s42_snr-10_components__akida__window__t4__r1__badf2440.meter.json"
+    },
+    "video": {
+     "ms_per_call": 0.819,
+     "host_busy_fraction": 0.602,
+     "idle_w": 3.884,
+     "active_w": 5.2441,
+     "upper_mj": 1.114,
+     "chip_mj": [
+      0.11,
+      0.203
+     ],
+     "session": "paper_grid_unseen_e100_noisy_audio_video_qat_s42_snr-10_components__akida__window__t4__r1__e4bffa93.meter.json"
+    }
+   }
+  }
+ },
+ "note": "Written by scripts/pi/measure_scheduling.py --summarize-forward. AV models exclude the CPU head."
+}

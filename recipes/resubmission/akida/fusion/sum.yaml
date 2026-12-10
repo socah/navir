@@ -1,0 +1,4 @@
+# Project both NAVIR modality embeddings before element-wise fusion.
+model:
+  fusion_mode: sum
+  fusion_dim: 256

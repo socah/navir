@@ -1,0 +1,315 @@
+{
+  "checkpoint": "artifacts/logs/runs/resubmission/mobilenet_video/2026-09-26_15-07-30_canny_chameleon/checkpoints/best_epoch_16_score_9.220417022705078",
+  "input_windows": 13,
+  "video_shape": [
+    1,
+    13,
+    32,
+    64,
+    15
+  ],
+  "audio_shape": [
+    1,
+    0
+  ],
+  "parameters": 726765,
+  "model_size_bytes": 9244790,
+  "checkpoint_sha256": "99ec372a7ba9581a6259876ab020e993cf4cc7bea2475797037d875fadf2063d",
+  "model_config": {
+    "vocab_size": 53,
+    "n_frames": 15,
+    "use_video": true,
+    "use_audio": false,
+    "visual_backbone": "mobilenet_v2",
+    "visual_width_mult": 0.5,
+    "temporal_type": "depthwise_tcn",
+    "temporal_filters": 256,
+    "temporal_kernel_size": 3,
+    "temporal_dilations": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "temporal_dropout": 0.2,
+    "audio_width_mult": 0.5,
+    "audio_output_dim": 128,
+    "fusion": "concat",
+    "fusion_dim": 128,
+    "predictor_hidden": 256,
+    "input_scale": 255.0,
+    "audio_backbone": "mobile",
+    "audio_pooling": "global_average",
+    "audio_base_channels": 16,
+    "audio_subspectral_groups": 2,
+    "audio_l2": 4e-05,
+    "predictor_hidden_sizes": null
+  },
+  "tensorflow_version": "2.19.0",
+  "flops_per_sentence": 1668481152,
+  "macs_per_sentence": 834240576,
+  "tf_profiler_float_ops_per_sentence": 1674793809,
+  "flops_per_window": 128344704.0,
+  "macs_per_window": 64172352.0,
+  "ann_energy_per_sentence_mj": 3.0866901312,
+  "energy_per_mac_pj": 3.7,
+  "operations": [
+    {
+      "name": "efficient_avsr/visual_encoder/visual_3d_stem/conv3d/Conv3D",
+      "type": "Conv3D",
+      "macs": 587059200
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage1_0/sequential/conv2d/Conv2D",
+      "type": "Conv2D",
+      "macs": 57507840
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage1_0/sequential_1/depthwise_conv2d/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 5391360
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage1_0/sequential_2/conv2d_1/Conv2D",
+      "type": "Conv2D",
+      "macs": 9584640
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage1_1/sequential_3/conv2d_2/Conv2D",
+      "type": "Conv2D",
+      "macs": 6389760
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage1_1/sequential_4/depthwise_conv2d_1/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 3594240
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage1_1/sequential_5/conv2d_3/Conv2D",
+      "type": "Conv2D",
+      "macs": 6389760
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage2_0/sequential_6/conv2d_4/Conv2D",
+      "type": "Conv2D",
+      "macs": 6389760
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage2_0/sequential_7/depthwise_conv2d_2/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 898560
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage2_0/sequential_8/conv2d_5/Conv2D",
+      "type": "Conv2D",
+      "macs": 2396160
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage2_1/sequential_9/conv2d_6/Conv2D",
+      "type": "Conv2D",
+      "macs": 3594240
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage2_1/sequential_10/depthwise_conv2d_3/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 1347840
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage2_1/sequential_11/conv2d_7/Conv2D",
+      "type": "Conv2D",
+      "macs": 3594240
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage2_2/sequential_12/conv2d_8/Conv2D",
+      "type": "Conv2D",
+      "macs": 3594240
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage2_2/sequential_13/depthwise_conv2d_4/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 1347840
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage2_2/sequential_14/conv2d_9/Conv2D",
+      "type": "Conv2D",
+      "macs": 3594240
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage3_0/sequential_15/conv2d_10/Conv2D",
+      "type": "Conv2D",
+      "macs": 3594240
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage3_0/sequential_16/depthwise_conv2d_5/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 336960
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage3_0/sequential_17/conv2d_11/Conv2D",
+      "type": "Conv2D",
+      "macs": 1198080
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage3_1/sequential_18/conv2d_12/Conv2D",
+      "type": "Conv2D",
+      "macs": 1597440
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage3_1/sequential_19/depthwise_conv2d_6/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 449280
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage3_1/sequential_20/conv2d_13/Conv2D",
+      "type": "Conv2D",
+      "macs": 1597440
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage3_2/sequential_21/conv2d_14/Conv2D",
+      "type": "Conv2D",
+      "macs": 1597440
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage3_2/sequential_22/depthwise_conv2d_7/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 449280
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage3_2/sequential_23/conv2d_15/Conv2D",
+      "type": "Conv2D",
+      "macs": 1597440
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage4_0/sequential_24/conv2d_16/Conv2D",
+      "type": "Conv2D",
+      "macs": 1597440
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage4_0/sequential_25/depthwise_conv2d_8/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 449280
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage4_0/sequential_26/conv2d_17/Conv2D",
+      "type": "Conv2D",
+      "macs": 2396160
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage4_1/sequential_27/conv2d_18/Conv2D",
+      "type": "Conv2D",
+      "macs": 3594240
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage4_1/sequential_28/depthwise_conv2d_9/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 673920
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/mobile_stage4_1/sequential_29/conv2d_19/Conv2D",
+      "type": "Conv2D",
+      "macs": 3594240
+    },
+    {
+      "name": "efficient_avsr/visual_encoder/visual_final_conv/conv2d/Conv2D",
+      "type": "Conv2D",
+      "macs": 2396160
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_0/sequential_30/depthwise_conv2d_10/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 74880
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_0/sequential_30/conv2d_20/Conv2D",
+      "type": "Conv2D",
+      "macs": 6389760
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_0/sequential_31/depthwise_conv2d_11/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 149760
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_0/sequential_31/conv2d_21/Conv2D",
+      "type": "Conv2D",
+      "macs": 12779520
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_0/sequential_32/conv2d_22/Conv2D",
+      "type": "Conv2D",
+      "macs": 6389760
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_1/sequential_33/depthwise_conv2d_12/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 159744
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_1/sequential_33/conv2d_23/Conv2D",
+      "type": "Conv2D",
+      "macs": 12779520
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_1/sequential_34/depthwise_conv2d_13/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 159744
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_1/sequential_34/conv2d_24/Conv2D",
+      "type": "Conv2D",
+      "macs": 12779520
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_2/sequential_35/depthwise_conv2d_14/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 159744
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_2/sequential_35/conv2d_25/Conv2D",
+      "type": "Conv2D",
+      "macs": 12779520
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_2/sequential_36/depthwise_conv2d_15/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 159744
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_2/sequential_36/conv2d_26/Conv2D",
+      "type": "Conv2D",
+      "macs": 12779520
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_3/sequential_37/depthwise_conv2d_16/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 159744
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_3/sequential_37/conv2d_27/Conv2D",
+      "type": "Conv2D",
+      "macs": 12779520
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_3/sequential_38/depthwise_conv2d_17/depthwise",
+      "type": "DepthwiseConv2dNative",
+      "macs": 159744
+    },
+    {
+      "name": "efficient_avsr/depthwise_tcn/temporal_block_3/sequential_38/conv2d_28/Conv2D",
+      "type": "Conv2D",
+      "macs": 12779520
+    },
+    {
+      "name": "efficient_avsr/ctc_predictor/dense/MatMul",
+      "type": "MatMul",
+      "macs": 851968
+    },
+    {
+      "name": "efficient_avsr/ctc_predictor/dense_1/MatMul",
+      "type": "MatMul",
+      "macs": 176384
+    }
+  ],
+  "convention": "FLOPs = 2 x convolution/dense MACs; batch 1; all overlapping windows recomputed",
+  "energy_scope": "Theoretical arithmetic only at 3.7 pJ/MAC; excludes memory, host, decoder and hardware overheads"
+}

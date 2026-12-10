@@ -1,0 +1,3 @@
+# Hold out speaker 04; resolve the private identifier from the dataset index.
+data_params:
+  speaker_fold: 4

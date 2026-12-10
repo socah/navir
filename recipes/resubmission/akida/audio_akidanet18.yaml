@@ -1,0 +1,6 @@
+# Complementary control: the original experiments use AkidaNet, not AkidaNet18.
+# This factory constructs the feature trunk directly, preserving final pooling.
+model:
+  module_params:
+    spec_enc:
+      _target_: models.audio_backbones.akidanet18_audio_encoder

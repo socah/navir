@@ -1,0 +1,45 @@
+{
+ "bundle": "paper_navir_noisy_audio_video_qat_s42_snr-10_components__real_units_v1__20261102T164301Z_645dd4fa",
+ "akida_version": "2.18.2",
+ "neural_processors": 78,
+ "head_on_chip": false,
+ "per_window": {
+  "pipeline_ms": 86.304,
+  "components": {
+   "image": {
+    "in_pipeline_ms": 42.962,
+    "repeat_ms": 23.407,
+    "sequences": 1,
+    "program_bytes": [
+     365032
+    ]
+   },
+   "video": {
+    "in_pipeline_ms": 9.899,
+    "repeat_ms": 0.911,
+    "sequences": 1,
+    "program_bytes": [
+     74352
+    ]
+   },
+   "spec": {
+    "in_pipeline_ms": 24.378,
+    "repeat_ms": 5.003,
+    "sequences": 1,
+    "program_bytes": [
+     444904
+    ]
+   }
+  }
+ },
+ "batching": {
+  "recordings": 12,
+  "windows": 95,
+  "identical_recordings": 0,
+  "max_abs_diff": 1.1444091796875e-05,
+  "per_window_ms_per_window": 86.363,
+  "batched_ms_per_window": 29.206,
+  "note": "Times are medians over recordings divided by the mean window count.",
+  "image_encoder_ms_per_window": 19.927
+ }
+}

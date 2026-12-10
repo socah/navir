@@ -1,0 +1,183 @@
+move the blue cube into the box
+transfer the blue cube into the box
+relocate the blue cube into the box
+shift the blue cube into the box
+bring the blue cube into the box
+move the blue cube into the bin
+transfer the blue cube into the bin
+relocate the blue cube into the bin
+shift the blue cube into the bin
+bring the blue cube into the bin
+move the yellow cube into the box
+transfer the yellow cube into the box
+relocate the yellow cube into the box
+shift the yellow cube into the box
+bring the yellow cube into the box
+move the yellow cube into the bin
+transfer the yellow cube into the bin
+relocate the yellow cube into the bin
+shift the yellow cube into the bin
+bring the yellow cube into the bin
+move the green cube into the box
+transfer the green cube into the box
+relocate the green cube into the box
+shift the green cube into the box
+bring the green cube into the box
+move the green cube into the bin
+transfer the green cube into the bin
+relocate the green cube into the bin
+shift the green cube into the bin
+bring the green cube into the bin
+move the white ball into the box
+transfer the white ball into the box
+relocate the white ball into the box
+shift the white ball into the box
+bring the white ball into the box
+move the white ball into the bin
+transfer the white ball into the bin
+relocate the white ball into the bin
+shift the white ball into the bin
+bring the white ball into the bin
+move the mouse into the box
+transfer the mouse into the box
+relocate the mouse into the box
+shift the mouse into the box
+bring the mouse into the box
+move the mouse into the bin
+transfer the mouse into the bin
+relocate the mouse into the bin
+shift the mouse into the bin
+bring the mouse into the bin
+move the battery into the box
+transfer the battery into the box
+relocate the battery into the box
+shift the battery into the box
+bring the battery into the box
+move the battery into the bin
+transfer the battery into the bin
+relocate the battery into the bin
+shift the battery into the bin
+bring the battery into the bin
+pick up the blue cube
+grab the blue cube
+lift the blue cube
+collect the blue cube
+take the blue cube
+pick up the yellow cube
+grab the yellow cube
+lift the yellow cube
+collect the yellow cube
+take the yellow cube
+pick up the green cube
+grab the green cube
+lift the green cube
+collect the green cube
+take the green cube
+pick up the white ball
+grab the white ball
+lift the white ball
+collect the white ball
+take the white ball
+pick up the mouse
+grab the mouse
+lift the mouse
+collect the mouse
+take the mouse
+pick up the battery
+grab the battery
+lift the battery
+collect the battery
+take the battery
+place the blue cube in the box
+put the blue cube in the box
+set the blue cube in the box
+place the blue cube in the bin
+put the blue cube in the bin
+set the blue cube in the bin
+place the yellow cube in the box
+put the yellow cube in the box
+set the yellow cube in the box
+place the yellow cube in the bin
+put the yellow cube in the bin
+set the yellow cube in the bin
+place the green cube in the box
+put the green cube in the box
+set the green cube in the box
+place the green cube in the bin
+put the green cube in the bin
+set the green cube in the bin
+place the white ball in the box
+put the white ball in the box
+set the white ball in the box
+place the white ball in the bin
+put the white ball in the bin
+set the white ball in the bin
+place the mouse in the box
+put the mouse in the box
+set the mouse in the box
+place the mouse in the bin
+put the mouse in the bin
+set the mouse in the bin
+place the battery in the box
+put the battery in the box
+set the battery in the box
+place the battery in the bin
+put the battery in the bin
+set the battery in the bin
+go to the blue cube
+go above the blue cube
+position over the blue cube
+go to the yellow cube
+go above the yellow cube
+position over the yellow cube
+go to the green cube
+go above the green cube
+position over the green cube
+go to the white ball
+go above the white ball
+position over the white ball
+go to the mouse
+go above the mouse
+position over the mouse
+go to the battery
+go above the battery
+position over the battery
+go to the box
+go above the box
+position over the box
+go to the bin
+go above the bin
+position over the bin
+go to the home position
+go to the start position
+return to home
+return to start
+go to home
+go to start
+home
+start
+go to the up position
+go up
+up
+go to the ready position
+go to ready
+get ready
+ready
+rotate the blue cube clockwise
+turn the blue cube clockwise
+spin the blue cube clockwise
+rotate the yellow cube clockwise
+turn the yellow cube clockwise
+spin the yellow cube clockwise
+rotate the green cube clockwise
+turn the green cube clockwise
+spin the green cube clockwise
+rotate the white ball clockwise
+turn the white ball clockwise
+spin the white ball clockwise
+rotate the mouse clockwise
+turn the mouse clockwise
+spin the mouse clockwise
+rotate the battery clockwise
+turn the battery clockwise
+spin the battery clockwise

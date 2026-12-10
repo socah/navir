@@ -1,0 +1,116 @@
+{
+  "model": "Auto-AVSR visual-only base (official v1.0.0 architecture estimate)",
+  "source_revision": "30951b51f4608e0b135ee5eae54358b324356415",
+  "sources": [
+    "https://github.com/mpc001/auto_avsr/blob/30951b51f4608e0b135ee5eae54358b324356415/configs/model/visual_backbone/resnet_conformer.yaml",
+    "https://github.com/mpc001/auto_avsr/blob/30951b51f4608e0b135ee5eae54358b324356415/espnet/nets/pytorch_backend/backbones/conv3d_extractor.py",
+    "https://github.com/mpc001/auto_avsr/blob/30951b51f4608e0b135ee5eae54358b324356415/espnet/nets/pytorch_backend/backbones/modules/resnet.py",
+    "https://github.com/mpc001/auto_avsr/blob/30951b51f4608e0b135ee5eae54358b324356415/espnet/nets/pytorch_backend/transformer/encoder.py",
+    "https://github.com/mpc001/auto_avsr/blob/30951b51f4608e0b135ee5eae54358b324356415/espnet/nets/pytorch_backend/transformer/attention.py",
+    "https://github.com/mpc001/auto_avsr/blob/30951b51f4608e0b135ee5eae54358b324356415/espnet/nets/pytorch_backend/transformer/convolution.py",
+    "https://github.com/mpc001/auto_avsr/blob/30951b51f4608e0b135ee5eae54358b324356415/espnet/nets/pytorch_backend/transformer/decoder.py",
+    "https://github.com/mpc001/auto_avsr/blob/30951b51f4608e0b135ee5eae54358b324356415/espnet/nets/pytorch_backend/transformer/decoder_layer.py",
+    "https://github.com/mpc001/auto_avsr/blob/30951b51f4608e0b135ee5eae54358b324356415/datamodule/transforms.py",
+    "https://github.com/mpc001/auto_avsr/blob/30951b51f4608e0b135ee5eae54358b324356415/spm/unigram/unigram5000_units.txt"
+  ],
+  "input_shape": [
+    1,
+    75,
+    1,
+    88,
+    88
+  ],
+  "vocabulary_size": 5049,
+  "parameters": 250411442,
+  "encoder_ctc_parameters": 185938937,
+  "attention_decoder_parameters": 64472505,
+  "decoder_steps": 12,
+  "decoder_workload": "One autoregressive hypothesis, U scoring steps starting from SOS; layer-output cache but no projected K/V cache, as in v1.0.0; U=12 is a reference assumption, not a measured GRID token average",
+  "parameter_scope": "Full V model, including decoder and BN affine/running state, excluding integer counters",
+  "encoder_ctc_macs": 37524294912,
+  "attention_decoder_macs": 7487327232,
+  "macs_per_sentence": 45011622144,
+  "flops_per_sentence": 90023244288,
+  "ann_energy_per_sentence_mj": 166.5430019328,
+  "macs_per_sentence_lower_bound": 37524294912,
+  "flops_per_sentence_lower_bound": 75048589824,
+  "ann_energy_per_sentence_mj_lower_bound": 138.8398911744,
+  "energy_per_mac_pj": 3.7,
+  "compute_scope": "Encoder + CTC + autoregressive six-layer attention decoder and vocabulary projection; includes neural projection recomputation in the released output-cache implementation; excludes beam search, normalization, activations, pooling, preprocessing, memory and host costs",
+  "checkpoint_scope": "Architecture reconstruction, not a profile of the unidentified AVSRBench checkpoint",
+  "wer_percent": 66.53,
+  "wer_source": "https://arxiv.org/html/2609.10366v1#S4.T3",
+  "wer_protocol": "AVSRBench Table III; visual-only; 3448h pretrained; no GRID fine-tuning; entire GRID corpus, not NAVIR unseen/overlap splits",
+  "components": [
+    {
+      "name": "visual_3d_stem",
+      "parameters": 15936,
+      "macs": 2276736000
+    },
+    {
+      "name": "resnet_stage1_block0",
+      "parameters": 74240,
+      "macs": 2676326400
+    },
+    {
+      "name": "resnet_stage1_block1",
+      "parameters": 74240,
+      "macs": 2676326400
+    },
+    {
+      "name": "resnet_stage2_block0",
+      "parameters": 230912,
+      "macs": 2081587200
+    },
+    {
+      "name": "resnet_stage2_block1",
+      "parameters": 295936,
+      "macs": 2676326400
+    },
+    {
+      "name": "resnet_stage3_block0",
+      "parameters": 920576,
+      "macs": 2477260800
+    },
+    {
+      "name": "resnet_stage3_block1",
+      "parameters": 1181696,
+      "macs": 3185049600
+    },
+    {
+      "name": "resnet_stage4_block0",
+      "parameters": 3676160,
+      "macs": 2477260800
+    },
+    {
+      "name": "resnet_stage4_block1",
+      "parameters": 4722688,
+      "macs": 3185049600
+    },
+    {
+      "name": "encoder_projection",
+      "parameters": 393984,
+      "macs": 29491200
+    },
+    {
+      "name": "conformer_12_blocks",
+      "parameters": 170468352,
+      "macs": 13492058112
+    },
+    {
+      "name": "encoder_final_norm",
+      "parameters": 1536,
+      "macs": 0
+    },
+    {
+      "name": "ctc_projection",
+      "parameters": 3882681,
+      "macs": 290822400
+    },
+    {
+      "name": "attention_decoder",
+      "parameters": 64472505,
+      "macs": 7487327232
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# BC-ResNet-3: identical frontend, embedding, head, and schedule to BC-ResNet-2.
+# base_c = 8 * tau = 24; retain two SSN bands for the 112-mel frontend.
+model:
+  audio_backbone: bcresnet
+  audio_base_channels: 24
+  audio_subspectral_groups: 2
+  audio_output_dim: 128

@@ -1,0 +1,13 @@
+{
+  "reason": "Parity-gated quantized graph execution changes runtime only; retain existing accuracy reports. Exact source hashes only; actual code remains recorded in provenance.",
+  "baseline": {
+    "scripts/evaluate_runtime_variants.py": "1058fcfac57754f4315d2aab246d0619244343640911dea9853c25f0a4b10095",
+    "utils/inference_backends.py": "7bc326ae968874459468919c4facbe616d5266ca02ca788d6bccdc14f9041b5f",
+    "utils/experiment_provenance.py": "b48f43eba32f5409156930b69932b61131bd746bae1940ca53fdc9a05fdf0d34"
+  },
+  "current": {
+    "scripts/evaluate_runtime_variants.py": "95b0ae761f10759741fb457c0251221eaa9009724bedf9adeb48d338405576a6",
+    "utils/inference_backends.py": "6be14bbfeec571e33e58055e966953cfa4a13764294696acec84509fee068a33",
+    "utils/experiment_provenance.py": "c48eb9660ace8dc2ae3e6e69198cda72758164bed30fafc094adc92cb70f1684"
+  }
+}

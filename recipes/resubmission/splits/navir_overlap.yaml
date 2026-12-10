@@ -1,0 +1,25 @@
+# Match the corrected canonical NAVIR frontend/framing and overlap split.
+data_params:
+  zarr_data_path: ${oc.env:NAVIR_ZARR,data/NAVIR_data.zarr}
+  data_root_path: ${oc.env:NAVIR_DATA_ROOT,data/NAVIR}
+  grid_data_path: null
+  idxs_path: ${oc.env:NAVIR_INDEX,artifacts/indexes/navir_sentence.pkl}
+  batch_size: 3
+  split_factor: sentence
+  split_setting: null
+  split_ratios: [80, 20]
+  val_speakers: null
+  test_speakers: null
+  exclude_speakers: []
+  video_window_size: 18
+  video_frame_overlap: 12
+  audio_window_count_policy: video_length
+  tail_pad_video: true
+  logmel_params:
+    sr: 32000
+    n_fft: 1024
+    hop_length: 320
+    fmax: 16000
+training_params:
+  epochs: 200
+  ctc_mask_infeasible: true

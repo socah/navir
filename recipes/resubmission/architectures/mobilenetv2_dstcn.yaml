@@ -1,0 +1,4 @@
+# Merge after grid_unseen_shufflenetv2_dstcn.yaml for MobileNetV2 visual controls.
+experiment_name: resubmission/grid_unseen_mobilenetv2_05_dstcn
+model:
+  visual_backbone: mobilenet_v2

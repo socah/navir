@@ -1,0 +1,6 @@
+data_params:
+  split_factor: speaker
+  split_ratios: [5, 1]
+  split_setting: -1
+  speaker_fold: 5
+  expected_num_speakers: 6

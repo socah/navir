@@ -1,0 +1,8 @@
+data_params:
+  use_video: true
+  use_audio: false
+  noise_aug_ratio: 0.0
+  urbansound_test_fold: null
+model:
+  module_params:
+    spec_enc: null
